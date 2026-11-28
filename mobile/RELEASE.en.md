@@ -1,6 +1,8 @@
 [Polski](RELEASE.md) | [English](RELEASE.en.md) | [Deutsch](RELEASE.de.md)
 
-# VehicleSenseX 0.6.0 release
+# VehicleSenseX 0.6.1 release
+
+Version 0.6.1/build 9 includes adapter selection by name, automatic BLE setup and discovery of the default or remembered Wi-Fi profile. It also includes Live Data session reports, the current cockpit and navigation committed on main. New 0.6.1/build 9 packages with automatic adapter recognition and Live Data session reports are being prepared and will be verified before being considered ready for device testing. A signed IPA requires an active Apple Developer account.
 
 Source 0.6.0/build 8 adds a separate full CAN scan with CALID, CVN and controller name. Cockpit, emissions readiness, oil temperature and workshop comparisons from main are preserved. [Guide and scope](ECU-IDENTIFICATION.en.md)
 
