@@ -76,3 +76,6 @@ Zum Löschen werden der exakte aktuelle Bericht, eine gespeicherte Kopie, die Be
 
 
 [Anleitung für Sitzungsberichte](../../LIVE-DATA-REPORTS.de.md)
+
+
+[Anleitung zur automatischen Verbindung](../../ADAPTER-CONNECTION.de.md)

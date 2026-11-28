@@ -5,7 +5,7 @@ import {createClassicSession} from './classic-session';
 import {ObdError} from './protocol';
 import type {BleTransport,ScannedDevice} from './types';
 async function ready(){if(Number(Platform.Version)>=31){const granted=await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.BLUETOOTH_CONNECT);if(granted!==PermissionsAndroid.RESULTS.GRANTED)throw new ObdError('Brak zgody na Bluetooth.');}if(!await RNBluetoothClassic.isBluetoothEnabled())throw new ObdError('Włącz Bluetooth w ustawieniach telefonu.');}
-export async function listClassicDevices():Promise<ScannedDevice[]>{await ready();const devices=await RNBluetoothClassic.getBondedDevices();return devices.map(device=>({id:device.address,name:device.name,rssi:null}));}
+export async function listClassicDevices():Promise<ScannedDevice[]>{await ready();const devices=await RNBluetoothClassic.getBondedDevices();return devices.filter(device=>device.type!=='LOW_ENERGY').map(device=>({id:device.address,name:device.name,rssi:null}));}
 export async function createClassicTransport(address:string):Promise<BleTransport>{
  if(!/^(?:[0-9A-F]{2}:){5}[0-9A-F]{2}$/i.test(address))throw new ObdError('Wybierz sparowany adapter Bluetooth Classic.');await ready();
  let expired=false;let timer:ReturnType<typeof setTimeout>|undefined;

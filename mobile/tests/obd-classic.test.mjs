@@ -5,3 +5,7 @@ test('Classic SPP transports actual stream fragments without adding delimiters o
 test('Classic write errors close the session and reject later commands',async()=>{const p=peripheral();p.device.write=async()=>{throw Error('radio lost');};const link=createClassicSession(p.device);await assert.rejects(link.send('03'));assert.equal(p.closed,true);await assert.rejects(link.send('010C'));});
 test('Classic explicit disconnect rejects waiting data and removes the subscription',async()=>{const p=peripheral();const link=createClassicSession(p.device);const request=link.send('03');const rejected=assert.rejects(request);await link.disconnect();await rejected;p.push('43 00>');await assert.rejects(link.send('03'));});
 test('Classic physical disconnection notifies observers between commands',async()=>{const p=peripheral();let dropped;const link=createClassicSession(p.device,listener=>{dropped=listener;return{remove(){}};});let calls=0;link.onDisconnected(()=>calls++);dropped();await link.disconnect();assert.equal(calls,1);assert.equal(p.closed,true);});
+
+test('an unnamed native Classic device does not expose its address as the connected adapter name',async()=>{
+ const p=peripheral();p.device.name=p.device.address;const link=createClassicSession(p.device);assert.equal(link.adapterName,'Adapter Bluetooth');await link.disconnect();
+});

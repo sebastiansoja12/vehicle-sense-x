@@ -75,3 +75,6 @@ Do kasowania potrzebny jest dokładnie bieżący raport, jego zapisana kopia, po
 
 
 [Instrukcja raportów sesji](../../LIVE-DATA-REPORTS.md)
+
+
+[Instrukcja automatycznego połączenia](../../ADAPTER-CONNECTION.md)

@@ -21,8 +21,8 @@ mobile/src/obd/adapter-discovery.ts · mobile/tests/obd-adapter-discovery.test.m
 
 ## Zadanie 2
 
-mobile/src/obd/DiagnosticsScreen.tsx · mobile/tests/obd-screen.test.mjs · mobile/src/obd/wifi.native.ts · mobile/src/obd/wifi.web.ts
+mobile/src/obd/DiagnosticsScreen.tsx · mobile/tests/obd-screen.test.mjs · mobile/src/obd/wifi.native.ts · mobile/src/obd/wifi.web.ts · mobile/src/obd/classic.android.ts · mobile/src/obd/classic-session.ts · mobile/tests/obd-classic-native.test.mjs · mobile/tests/obd-classic.test.mjs · mobile/tests/fixtures/classic-native.mjs
 
-- [ ] UI: RED → GREEN; Normalny ekran nie wymaga identyfikatorów, UUID, adresu IP ani portu. Bluetooth wyszukuje urządzenia BLE i sparowane Classic na Androidzie; użytkownik wybiera nazwę, a aplikacja łączy się od razu i sprawdza odpowiedź ELM/ECU.
-- [ ] Testy i granice: tests; typecheck; lint; PL/EN/DE; web; iOS/Android Hermes.
-- [ ] Review; commit; push main.
+- [x] UI: RED → GREEN; Normalny ekran nie wymaga identyfikatorów, UUID, adresu IP ani portu. Bluetooth wyszukuje urządzenia BLE i sparowane Classic na Androidzie; użytkownik wybiera nazwę, a aplikacja łączy się od razu i sprawdza odpowiedź ELM/ECU.
+- [x] Testy i granice: tests; typecheck; lint; PL/EN/DE; web; iOS/Android Hermes.
+- [x] Review; commit; push main.

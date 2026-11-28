@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {registerHooks} from 'node:module';
-import {Platform,reset,state} from './fixtures/classic-native.mjs';
+import {Platform,reset,state,device} from './fixtures/classic-native.mjs';
 const fixture=new URL('./fixtures/classic-native.mjs',import.meta.url).href;
 registerHooks({resolve(specifier,context,next){
  if(context.parentURL?.endsWith('/classic.android.ts')){
@@ -29,4 +29,9 @@ test('Classic native binding preserves ELM prompt bytes with the installed RFCOM
 test('older Android uses declared Bluetooth permission and an invalid address never reaches native APIs',async()=>{
  reset();Platform.Version=30;await classic.listClassicDevices();assert.deepEqual(state.requests,[]);
  reset();await assert.rejects(classic.createClassicTransport('a-radio-name'));assert.deepEqual(state.requests,[]);assert.deepEqual(state.opens,[]);
+});
+
+test('Android Classic discovery excludes bonded BLE-only devices while retaining Classic, Dual and Unknown',async()=>{
+ reset();state.bonded=[{...device,type:'LOW_ENERGY',address:'11:22:33:44:55:66',name:'BLE only'},{...device,type:'DUAL',name:'Dual'},{...device,type:'UNKNOWN',address:'AA:BB:CC:DD:EE:00',name:'Unknown'}];
+ assert.deepEqual((await classic.listClassicDevices()).map(d=>d.name),['Dual','Unknown']);
 });

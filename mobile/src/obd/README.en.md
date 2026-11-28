@@ -76,3 +76,6 @@ Clearing requires the exact current report, a saved copy, acknowledgement that t
 
 
 [Session report guide](../../LIVE-DATA-REPORTS.en.md)
+
+
+[Automatic connection guide](../../ADAPTER-CONNECTION.en.md)

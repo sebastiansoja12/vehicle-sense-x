@@ -4,9 +4,13 @@ import type {WifiProfile} from './wifi-core.ts';
 import type {BleProfile,BleTransport,ScannedDevice} from './types.ts';
 
 export type AdapterDevice=ScannedDevice & {transport:'ble'|'classic'};
+export function adapterDisplayName(device:Pick<ScannedDevice,'id'|'name'>):string {
+ const name=typeof device.name==='string'?device.name.trim().slice(0,200):'';
+ return name&&name.toLowerCase()!==device.id.toLowerCase()?name:'Adapter Bluetooth';
+}
 export function automaticBleProfile(device:Pick<ScannedDevice,'id'|'name'>):BleProfile {
  if(typeof device.id!=='string'||!device.id.trim()||device.id.length>200)throw new ObdError('Wybierz urządzenie z wyszukanej listy.');
- return {deviceId:device.id,adapterName:device.name?.trim().slice(0,200)||'Adapter Bluetooth',serviceUUID:'',writeUUID:'',notifyUUID:''};
+ return {deviceId:device.id,adapterName:adapterDisplayName(device),serviceUUID:'',writeUUID:'',notifyUUID:''};
 }
 export type WifiOpener=(profile:WifiProfile,options:{connectTimeoutMs:number;commandTimeoutMs:number})=>Promise<BleTransport>;
 // Documented OBDLink MX Wi-Fi default; custom endpoints come only from a saved profile.

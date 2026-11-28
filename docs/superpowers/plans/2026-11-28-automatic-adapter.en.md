@@ -21,8 +21,8 @@ mobile/src/obd/adapter-discovery.ts · mobile/tests/obd-adapter-discovery.test.m
 
 ## Task 2
 
-mobile/src/obd/DiagnosticsScreen.tsx · mobile/tests/obd-screen.test.mjs · mobile/src/obd/wifi.native.ts · mobile/src/obd/wifi.web.ts
+mobile/src/obd/DiagnosticsScreen.tsx · mobile/tests/obd-screen.test.mjs · mobile/src/obd/wifi.native.ts · mobile/src/obd/wifi.web.ts · mobile/src/obd/classic.android.ts · mobile/src/obd/classic-session.ts · mobile/tests/obd-classic-native.test.mjs · mobile/tests/obd-classic.test.mjs · mobile/tests/fixtures/classic-native.mjs
 
-- [ ] UI: RED → GREEN; The normal screen requires no identifiers, UUIDs, IP address or port. Bluetooth searches BLE devices and paired Classic devices on Android; the user selects a name and the app connects immediately and checks the ELM/ECU response.
-- [ ] Tests and limits: tests; typecheck; lint; PL/EN/DE; web; iOS/Android Hermes.
-- [ ] Review; commit; push main.
+- [x] UI: RED → GREEN; The normal screen requires no identifiers, UUIDs, IP address or port. Bluetooth searches BLE devices and paired Classic devices on Android; the user selects a name and the app connects immediately and checks the ELM/ECU response.
+- [x] Tests and limits: tests; typecheck; lint; PL/EN/DE; web; iOS/Android Hermes.
+- [x] Review; commit; push main.
