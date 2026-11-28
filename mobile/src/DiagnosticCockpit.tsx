@@ -10,7 +10,7 @@ import type {Vehicle} from './domain';
 import type {DiagnosticSnapshot,LiveParameters} from './obd/types';
 import {buildCockpit,cockpitMetrics} from './cockpit';
 import {number} from './ui';
-import {CockpitTrend} from './CockpitTrend';
+import {CockpitTelemetry} from './CockpitTelemetry';
 import type {CanEcu} from './obd/can';
 
 function useReducedMotion(){
@@ -37,10 +37,10 @@ type CockpitProps={
  vehicle:Vehicle;saved:DiagnosticSnapshot[];session?:DiagnosticSnapshot|null;live?:LiveParameters|null;connected?:boolean;streaming?:boolean;busy?:boolean;error?:string;message?:string;
  onClose:()=>void;onRefresh?:()=>void;onStreaming?:(enabled:boolean)=>void;
  onCancel?:()=>void;liveInterval?:number;onReadVin?:()=>void;canReadVin?:boolean;onExtended?:()=>void;
- samples?:LiveParameters[];onSave?:()=>void;savedInHistory?:boolean;saving?:boolean;
+ samples?:LiveParameters[];livePids?:number[];onLivePids?:(pids:number[])=>void;onSave?:()=>void;savedInHistory?:boolean;saving?:boolean;
  adapter?:{label:string;ecus:CanEcu[];selectedEcu:string|null;onConnect:()=>void;onDisconnect:()=>void;onConfigure:()=>void;onSelectEcu:(responseId:string)=>void};
 };
-export function DiagnosticCockpit({vehicle,saved,session=null,live=null,connected=false,streaming=false,busy=false,error='',message='',onClose,onRefresh,onStreaming,samples,onSave,savedInHistory=false,saving=false,adapter,onCancel,liveInterval=5,onReadVin,canReadVin=false,onExtended}:CockpitProps){
+export function DiagnosticCockpit({vehicle,saved,session=null,live=null,connected=false,streaming=false,busy=false,error='',message='',onClose,onRefresh,onStreaming,samples,onSave,savedInHistory=false,saving=false,adapter,onCancel,liveInterval=5,onReadVin,canReadVin=false,onExtended,livePids=[],onLivePids}:CockpitProps){
  const {width}=useWindowDimensions();const reduced=useReducedMotion();const focused=useIsFocused();const[foreground,setForeground]=useState(AppState.currentState!=='background'&&AppState.currentState!=='inactive');const[selected,setSelected]=useState<VehicleSystem>('rpm');const[now,setNow]=useState(()=>Date.now());
  useEffect(()=>{const subscription=AppState.addEventListener('change',state=>setForeground(state==='active'));return()=>subscription.remove();},[]);
  useFocusEffect(useCallback(()=>{setNow(Date.now());if(!connected)return;const timer=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(timer);},[connected]));
@@ -67,7 +67,7 @@ export function DiagnosticCockpit({vehicle,saved,session=null,live=null,connecte
    <View style={[c.measurements,width>=900&&{flex:1.15}]}>{cockpitMetrics.map(metric=><Gauge key={metric.key} metric={metric} value={view.parameters[metric.key]} reduced={still} selected={selected===metric.key}/>)}</View>
   </View>
   <View style={c.focusPanel}><Text style={c.label}>{{rpm:'Silnik · obroty',coolantC:'Chłodzenie · temperatura płynu',voltageV:'Zasilanie · napięcie adaptera',faults:'Kody z pełnego raportu ECU'}[selected]}</Text><Text style={c.subtitle}>{selected==='faults'?(view.faults?`${view.faults.count} kodów · ${view.faults.partial?'odczyt częściowy':'trzy statusy odczytane'}`:'Brak pełnego odczytu kodów'):view.parameters[selected]===null?'Ten parametr nie został odczytany.':`${number(view.parameters[selected]!,selected==='voltageV'?1:0)} ${cockpitMetrics.find(metric=>metric.key===selected)?.unit}`}</Text><Text style={c.fine}>{selected==='voltageV'?'Napięcie mierzy adapter; to nie jest test akumulatora.':selected==='faults'?'Brak kodów nie potwierdza sprawności wszystkich układów.':'Wartość dotyczy wybranego źródła. Schemat nie pokazuje faktycznego położenia części.'}</Text></View>
-  {samples&&<CockpitTrend samples={samples}/>}
+  <CockpitTelemetry view={view} session={session} samples={samples} now={now} selectedPids={livePids} onSelection={onLivePids} disabled={busy||!connected}/>
   <CockpitDetails report={view.report}/>
   <CockpitIdentity key={`${vehicle.id}:${vehicle.make}:${vehicle.model}:${vehicle.year}`} vehicle={vehicle} onReadVin={onReadVin} canReadVin={canReadVin} busy={busy}/>
 

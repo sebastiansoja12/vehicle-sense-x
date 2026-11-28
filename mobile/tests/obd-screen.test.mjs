@@ -88,3 +88,10 @@ test('direct cockpit uses the real connection flow and VIN still requires confir
  ui.vinConfirmation.onConfirm();await flush();assert.equal(ui.commits,1);assert.equal(ui.vinConfirmation,undefined);
  ui.cockpit.onClose();await flush();assert.equal(ui.report.id,'previous');
 });
+
+
+test('cockpit configuration stops Live before changing its polling selection',async()=>{
+ const ui=harness({initialCockpit:true});ui.cockpit.adapter.onConnect();await flush();
+ ui.cockpit.onStreaming(true);await flush();assert.equal(ui.cockpit.streaming,true);
+ ui.cockpit.onLivePids([5]);await flush();assert.deepEqual(ui.cockpit.livePids,[5]);assert.equal(ui.cockpit.streaming,false);
+});
