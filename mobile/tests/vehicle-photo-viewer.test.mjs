@@ -7,8 +7,8 @@ const photos=[{id:'a',uri:'https://example.test/a.jpg',label:'Model A',caption:'
 function viewer(props={}){
  const code=ts.transpileModule(readFileSync(new URL('../src/VehiclePhotoViewer.tsx',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  const slots=[];let cursor=0;const choices=[],closed=[];
- const react={useState:initial=>{const i=cursor++;if(!(i in slots))slots[i]=typeof initial==='function'?initial():initial;return [slots[i],value=>{slots[i]=typeof value==='function'?value(slots[i]):value;}];}};
- const rn=Object.fromEntries(['Image','Modal','Pressable','ScrollView','Text','View'].map(name=>[name,name]));rn.StyleSheet={create:value=>value};rn.useWindowDimensions=()=>({width:320,height:740});rn.Linking={openURL:async()=>{}};
+ const react={useRef:initial=>{const i=cursor++;return slots[i]??(slots[i]={current:initial});},useState:initial=>{const i=cursor++;if(!(i in slots))slots[i]=typeof initial==='function'?initial():initial;return [slots[i],value=>{slots[i]=typeof value==='function'?value(slots[i]):value;}];}};
+ const rn=Object.fromEntries(['Image','Modal','Pressable','ScrollView','Text','View'].map(name=>[name,name]));rn.Platform={OS:props.webSize?'web':'ios'};rn.Image=Object.assign(imageProps=>({type:'Image',props:imageProps}),{getSize:(_uri,done)=>{if(props.webSize)done(props.webSize.width,props.webSize.height);}});rn.StyleSheet={create:value=>value};rn.useWindowDimensions=()=>({width:320,height:740});rn.Linking={openURL:async()=>{}};
  const jsx=(type,props)=>({type,props}),module={exports:{}};
  vm.runInNewContext(code,{module,exports:module.exports,require:name=>({'react':react,'react/jsx-runtime':{jsx,jsxs:jsx},'react-native':rn,'react-native-safe-area-context':{SafeAreaView:'SafeAreaView'}}[name]??{})});
  function render(){cursor=0;const root=module.exports.VehiclePhotoViewer({photos,initialId:'b',onClose:()=>closed.push(true),onChoose:id=>choices.push(id),reduced:false,...props});const nodes=[];function visit(value){if(!value||typeof value!=='object')return;if(Array.isArray(value)){value.forEach(visit);return;}if(typeof value.type==='function'){visit(value.type(value.props));return;}nodes.push(value);visit(value.props?.children);}visit(root);return nodes;}
@@ -27,4 +27,36 @@ test('a failed photo cannot be selected, can be retried, and keeps attribution v
 test('a current choice and an in-progress save cannot trigger another selection; reduced motion skips modal animation',()=>{
  for(const props of [{chosenId:'b'},{busy:true}]){const ui=viewer(props);let nodes=ui.render();nodes.find(n=>n.type==='Image').props.onLoad();nodes=ui.render();assert.ok(ui.button(nodes,props.busy?'Zapisywanie…':'Wybrano do kokpitu').props.disabled);}
  const ui=viewer({reduced:true,onChoose:undefined});const nodes=ui.render();assert.equal(nodes.find(n=>n.type==='Modal').props.animationType,'none');assert.equal(ui.button(nodes,'Użyj w kokpicie'),undefined);
+});
+test('photo detail zoom doubles the rendered image and resets when navigating to another model photograph',()=>{
+ const ui=viewer();let nodes=ui.render();assert.equal(ui.button(nodes,'Powiększ zdjęcie 2×').props.disabled,true);
+ nodes.find(n=>n.type==='Image').props.onLoad();nodes=ui.render();const original=nodes.find(n=>n.type==='Image').props.style;
+ ui.button(nodes,'Powiększ zdjęcie 2×').props.onPress();nodes=ui.render();const zoomed=nodes.find(n=>n.type==='Image').props.style;
+ assert.equal(zoomed.width,original.width*2);assert.equal(zoomed.height,original.height*2);assert.equal(ui.button(nodes,'Dopasuj całe zdjęcie').props.accessibilityState.selected,false);
+ ui.button(nodes,'Poprzednie zdjęcie').props.onPress();nodes=ui.render();assert.equal(nodes.find(n=>n.type==='Image').props.style.width,original.width);assert.equal(ui.button(nodes,'Dopasuj całe zdjęcie').props.accessibilityState.selected,true);
+});
+test('retrying an unavailable photograph restores the complete frame instead of retaining a cropped zoom',()=>{
+ const ui=viewer();let nodes=ui.render();nodes.find(n=>n.type==='Image').props.onLoad();nodes=ui.render();const width=nodes.find(n=>n.type==='Image').props.style.width;
+ ui.button(nodes,'Powiększ zdjęcie 2×').props.onPress();nodes=ui.render();nodes.find(n=>n.type==='Image').props.onError();nodes=ui.render();ui.button(nodes,'Ponów wczytanie zdjęcia').props.onPress();nodes=ui.render();assert.equal(nodes.find(n=>n.type==='Image').props.style.width,width);assert.equal(ui.button(nodes,'Powiększ zdjęcie 2×').props.disabled,true);
+});
+
+test('zoom centers both pan axes after the viewport and image content are measured',()=>{
+ const ui=viewer();let nodes=ui.render();nodes.find(n=>n.type==='Image').props.onLoad();nodes=ui.render();ui.button(nodes,'Powiększ zdjęcie 2×').props.onPress();nodes=ui.render();
+ const horizontal=nodes.find(n=>n.type==='ScrollView'&&n.props.horizontal),vertical=nodes.find(n=>n.type==='ScrollView'&&n.props.nestedScrollEnabled&&!n.props.horizontal),moves=[];
+ horizontal.props.ref.current={scrollTo:point=>moves.push({axis:'x',...point})};vertical.props.ref.current={scrollTo:point=>moves.push({axis:'y',...point})};
+ horizontal.props.onLayout();vertical.props.onContentSizeChange();
+ assert.equal(moves[0].axis,'x');assert.equal(moves[0].x,143);assert.equal(moves[0].animated,false);
+ assert.equal(moves[1].axis,'y');assert.ok(Math.abs(moves[1].y-196.1)<.01);assert.equal(moves[1].animated,false);
+});
+test('wide model photos zoom using their real aspect ratio without allowing vertical panning into empty space',()=>{
+ const ui=viewer();let nodes=ui.render();nodes.find(n=>n.type==='Image').props.onLoad({nativeEvent:{source:{width:1200,height:600}}});nodes=ui.render();ui.button(nodes,'Powiększ zdjęcie 2×').props.onPress();nodes=ui.render();
+ const image=nodes.find(n=>n.type==='Image'),vertical=nodes.find(n=>n.type==='ScrollView'&&n.props.nestedScrollEnabled&&!n.props.horizontal);
+ assert.equal(image.props.style.width,572);assert.equal(image.props.style.height,286);assert.ok(vertical.props.contentContainerStyle.height<=vertical.props.style.height);assert.notEqual(vertical.props.scrollEnabled,false);
+});
+test('browser image-load events provide the same photo proportions as native load events',()=>{
+ const ui=viewer();let nodes=ui.render();nodes.find(n=>n.type==='Image').props.onLoad({nativeEvent:{target:{naturalWidth:1200,naturalHeight:600}}});nodes=ui.render();ui.button(nodes,'Powiększ zdjęcie 2×').props.onPress();nodes=ui.render();const image=nodes.find(n=>n.type==='Image');assert.equal(image.props.style.width,572);assert.equal(image.props.style.height,286);
+});
+
+test('web photos still obtain real dimensions when the asynchronous load event has no dimensions',()=>{
+ const ui=viewer({webSize:{width:1200,height:600}});let nodes=ui.render();nodes.find(n=>n.type==='Image').props.onLoad({nativeEvent:{target:null}});nodes=ui.render();ui.button(nodes,'Powiększ zdjęcie 2×').props.onPress();nodes=ui.render();assert.equal(nodes.find(n=>n.type==='Image').props.style.height,286);
 });
