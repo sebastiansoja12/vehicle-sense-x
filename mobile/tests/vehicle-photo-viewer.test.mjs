@@ -6,12 +6,13 @@ import ts from '../node_modules/typescript/lib/typescript.js';
 const photos=[{id:'a',uri:'https://example.test/a.jpg',label:'Model A',caption:'Poglądowe A',credit:'Alice · CC BY-SA'},{id:'b',uri:'https://example.test/b.jpg',label:'Model B',caption:'Poglądowe B',credit:'Bob · CC BY'}];
 function viewer(props={}){
  const code=ts.transpileModule(readFileSync(new URL('../src/VehiclePhotoViewer.tsx',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
- const slots=[];let cursor=0;const choices=[],closed=[];
- const react={useRef:initial=>{const i=cursor++;return slots[i]??(slots[i]={current:initial});},useState:initial=>{const i=cursor++;if(!(i in slots))slots[i]=typeof initial==='function'?initial():initial;return [slots[i],value=>{slots[i]=typeof value==='function'?value(slots[i]):value;}];}};
- const rn=Object.fromEntries(['Image','Modal','Pressable','ScrollView','Text','View'].map(name=>[name,name]));rn.Platform={OS:props.webSize?'web':'ios'};rn.Image=Object.assign(imageProps=>({type:'Image',props:imageProps}),{getSize:(_uri,done)=>{if(props.webSize)done(props.webSize.width,props.webSize.height);}});rn.StyleSheet={create:value=>value};rn.useWindowDimensions=()=>({width:320,height:740});rn.Linking={openURL:async()=>{}};
+ const slots=[];let cursor=0;const choices=[],closed=[],effects=[];
+ const equal=(a,b)=>a&&a.length===b.length&&a.every((value,i)=>Object.is(value,b[i]));
+ const react={useMemo:(fn,deps)=>{const i=cursor++;if(!slots[i]||!equal(slots[i].deps,deps))slots[i]={deps,value:fn()};return slots[i].value;},useLayoutEffect:(fn,deps)=>{const i=cursor++;if(!slots[i]||!equal(slots[i].deps,deps)){const old=slots[i];effects.push(()=>{old?.cleanup?.();slots[i]={deps,cleanup:fn()};});}},useRef:initial=>{const i=cursor++;return slots[i]??(slots[i]={current:initial});},useState:initial=>{const i=cursor++;if(!(i in slots))slots[i]=typeof initial==='function'?initial():initial;return [slots[i],value=>{slots[i]=typeof value==='function'?value(slots[i]):value;}];}};
+ const rn=Object.fromEntries(['Image','Modal','Pressable','ScrollView','Text','View'].map(name=>[name,name]));rn.Platform={OS:props.webSize||props.getSize?'web':'ios'};rn.Image=Object.assign(imageProps=>({type:'Image',props:imageProps}),{getSize:(uri,done)=>{if(props.getSize)props.getSize(uri,done);else if(props.webSize)done(props.webSize.width,props.webSize.height);}});rn.StyleSheet={create:value=>value};rn.useWindowDimensions=()=>({width:320,height:740});rn.Linking={openURL:async()=>{}};
  const jsx=(type,props)=>({type,props}),module={exports:{}};
  vm.runInNewContext(code,{module,exports:module.exports,require:name=>({'react':react,'react/jsx-runtime':{jsx,jsxs:jsx},'react-native':rn,'react-native-safe-area-context':{SafeAreaView:'SafeAreaView'}}[name]??{})});
- function render(){cursor=0;const root=module.exports.VehiclePhotoViewer({photos,initialId:'b',onClose:()=>closed.push(true),onChoose:id=>choices.push(id),reduced:false,...props});const nodes=[];function visit(value){if(!value||typeof value!=='object')return;if(Array.isArray(value)){value.forEach(visit);return;}if(typeof value.type==='function'){visit(value.type(value.props));return;}nodes.push(value);visit(value.props?.children);}visit(root);return nodes;}
+ function render(){cursor=0;const root=module.exports.VehiclePhotoViewer({photos,initialId:'b',onClose:()=>closed.push(true),onChoose:id=>choices.push(id),reduced:false,...props});while(effects.length)effects.shift()();const nodes=[];function visit(value){if(!value||typeof value!=='object')return;if(Array.isArray(value)){value.forEach(visit);return;}if(typeof value.type==='function'){visit(value.type(value.props));return;}nodes.push(value);visit(value.props?.children);}visit(root);return nodes;}
  return {render,choices,closed,button:(nodes,label)=>nodes.find(n=>n.type==='Pressable'&&n.props.accessibilityLabel===label)};
 }
 test('preview navigation does not save until the displayed, loaded photograph is explicitly chosen',()=>{
@@ -59,4 +60,32 @@ test('browser image-load events provide the same photo proportions as native loa
 
 test('web photos still obtain real dimensions when the asynchronous load event has no dimensions',()=>{
  const ui=viewer({webSize:{width:1200,height:600}});let nodes=ui.render();nodes.find(n=>n.type==='Image').props.onLoad({nativeEvent:{target:null}});nodes=ui.render();ui.button(nodes,'Powiększ zdjęcie 2×').props.onPress();nodes=ui.render();assert.equal(nodes.find(n=>n.type==='Image').props.style.height,286);
+});
+
+test('a late size response from the previous photo cannot change the current photo proportions',()=>{
+ const pending=[],ui=viewer({getSize:(uri,done)=>pending.push({uri,done})});let nodes=ui.render();
+ nodes.find(n=>n.type==='Image').props.onLoad({nativeEvent:{target:null}});
+ ui.button(ui.render(),'Poprzednie zdjęcie').props.onPress();nodes=ui.render();
+ nodes.find(n=>n.type==='Image').props.onLoad({nativeEvent:{target:null}});
+ assert.equal(pending.length,2);pending[1].done(600,1200);
+ nodes=ui.render();ui.button(nodes,'Powiększ zdjęcie 2×').props.onPress();nodes=ui.render();
+ const expectedWidth=392.2;assert.ok(Math.abs(nodes.find(n=>n.type==='Image').props.style.width-expectedWidth)<.01);
+ pending[0].done(1200,600);nodes=ui.render();
+ assert.ok(Math.abs(nodes.find(n=>n.type==='Image').props.style.width-expectedWidth)<.01);
+});
+
+test('late load and error events from a replaced photo leave the current loaded choice available',()=>{
+ const ui=viewer();let nodes=ui.render();const previous=nodes.find(n=>n.type==='Image').props;
+ ui.button(nodes,'Poprzednie zdjęcie').props.onPress();nodes=ui.render();nodes.find(n=>n.type==='Image').props.onLoad();
+ assert.equal(ui.button(ui.render(),'Użyj w kokpicie').props.disabled,false);
+ previous.onLoad();nodes=ui.render();assert.equal(ui.button(nodes,'Użyj w kokpicie').props.disabled,false);
+ previous.onError();nodes=ui.render();assert.equal(ui.button(nodes,'Użyj w kokpicie').props.disabled,false);
+ ui.button(nodes,'Następne zdjęcie').props.onPress();nodes=ui.render();assert.equal(ui.button(nodes,'Ponów wczytanie zdjęcia'),undefined);assert.equal(nodes.find(n=>n.type==='Image').props.source.uri,photos[1].uri);
+});
+
+test('callbacks from a failed attempt cannot complete the retried image before it actually loads',()=>{
+ const ui=viewer();let nodes=ui.render();const old=nodes.find(n=>n.type==='Image').props;
+ old.onError();nodes=ui.render();ui.button(nodes,'Ponów wczytanie zdjęcia').props.onPress();nodes=ui.render();
+ old.onLoad();assert.equal(ui.button(ui.render(),'Użyj w kokpicie').props.disabled,true);
+ nodes.find(n=>n.type==='Image').props.onLoad();assert.equal(ui.button(ui.render(),'Użyj w kokpicie').props.disabled,false);
 });
