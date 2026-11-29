@@ -12,6 +12,11 @@ export function vehicleImageQuery(vehicle:Identity,includeYear=true){
  return `https://commons.wikimedia.org/w/api.php?${params}`;
 }
 function safeUrl(value:unknown,origin:string,path:string){if(typeof value!=='string'||value.length>2048)return null;try{const url=new URL(value);return url.origin===origin&&!url.username&&!url.password&&url.pathname.startsWith(path)?url.href:null;}catch{return null;}}
+export function validVehicleImage(value:unknown):value is VehicleImage{
+ if(!record(value)||!Number.isSafeInteger(value.id)||(value.id as number)<=0)return false;
+ if(!['title','author','license'].every(key=>typeof value[key]==='string'&&value[key]!==''&&plain(value[key],key==='license'?80:240)===value[key]))return false;
+ return !!(safeUrl(value.uri,'https://upload.wikimedia.org','/wikipedia/commons/')??safeUrl(value.uri,'https://thumb.wikimedia.org','/wikipedia/commons/'))&&!!safeUrl(value.page,'https://commons.wikimedia.org','/wiki/File:');
+}
 export function parseVehicleImages(body:unknown):VehicleImage[]{
  if(!record(body)||body.error)throw new Error('Wikimedia Commons nie zwróciła zdjęć. Spróbuj później.');
  if(body.query===undefined){if(body.batchcomplete===true)return [];throw new Error('Nieprawidłowa odpowiedź Wikimedia Commons.');}

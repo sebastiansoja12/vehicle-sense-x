@@ -2,6 +2,10 @@ import {useCallback,useEffect,useState} from 'react';
 import {AccessibilityInfo,Animated,AppState,Pressable,ScrollView,StyleSheet,Text,useWindowDimensions,View} from 'react-native';
 import Svg,{Path} from 'react-native-svg';
 import {CockpitVehicle} from './CockpitVehicle';
+import {useVehicleImage} from './useVehicleImage';
+import {vehicleImageIdentity} from './vehicle-image-choice';
+import {validAsset} from './media';
+import {cockpitTelemetry} from './cockpit-telemetry';
 import type {VehicleSystem} from './CockpitVehicle';
 import {CockpitIdentity} from './CockpitIdentity';
 import {CockpitDetails} from './CockpitDetails';
@@ -40,12 +44,16 @@ type CockpitProps={
  samples?:LiveParameters[];livePids?:number[];onLivePids?:(pids:number[])=>void;onSave?:()=>void;savedInHistory?:boolean;saving?:boolean;
  adapter?:{label:string;ecus:CanEcu[];selectedEcu:string|null;onConnect:()=>void;onDisconnect:()=>void;onConfigure:()=>void;onSelectEcu:(responseId:string)=>void};
 };
-export function DiagnosticCockpit({vehicle,saved,session=null,live=null,connected=false,streaming=false,busy=false,error='',message='',onClose,onRefresh,onStreaming,samples,onSave,savedInHistory=false,saving=false,adapter,onCancel,liveInterval=5,onReadVin,canReadVin=false,onExtended,livePids=[],onLivePids}:CockpitProps){
+export function DiagnosticCockpit(props:CockpitProps){return <CockpitView key={vehicleImageIdentity(props.vehicle)} {...props}/>;}
+function CockpitView({vehicle,saved,session=null,live=null,connected=false,streaming=false,busy=false,error='',message='',onClose,onRefresh,onStreaming,samples,onSave,savedInHistory=false,saving=false,adapter,onCancel,liveInterval=5,onReadVin,canReadVin=false,onExtended,livePids=[],onLivePids}:CockpitProps){
  const {width}=useWindowDimensions();const reduced=useReducedMotion();const focused=useIsFocused();const[foreground,setForeground]=useState(AppState.currentState!=='background'&&AppState.currentState!=='inactive');const[selected,setSelected]=useState<VehicleSystem>('rpm');const[now,setNow]=useState(()=>Date.now());
  useEffect(()=>{const subscription=AppState.addEventListener('change',state=>setForeground(state==='active'));return()=>subscription.remove();},[]);
  useFocusEffect(useCallback(()=>{setNow(Date.now());if(!connected)return;const timer=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(timer);},[connected]));
  const view=buildCockpit(vehicle.id,{saved,session,live,connected,streaming},now);
- const still=reduced||!focused||!foreground;
+ const still=reduced||!focused||!foreground;const choice=useVehicleImage(vehicle);
+ const telemetry=cockpitTelemetry(view,now),speed=telemetry.find(value=>value.key==='speed')!;const signalActive=telemetry.find(value=>value.key===selected)?.source==='live';
+ const ownerPhoto=vehicle.photos?.find(value=>value.mime!=='application/pdf'&&validAsset(value));
+ const photo=ownerPhoto?{id:ownerPhoto.id,uri:`data:${ownerPhoto.mime};base64,${ownerPhoto.base64}`,label:`Zdjęcie właściciela: ${vehicle.make} ${vehicle.model}`,caption:'Własne zdjęcie z Garażu'}:choice.chosen?{id:String(choice.chosen.id),uri:choice.chosen.uri,label:`Zdjęcie poglądowe: ${choice.chosen.title}`,caption:`Zdjęcie poglądowe: ${choice.chosen.title}. Wersja, rocznik i kolor mogą się różnić.`,credit:`${choice.chosen.author} · ${choice.chosen.license} · Wikimedia Commons`,page:choice.chosen.page}:undefined;
  const source={none:'Brak odczytu',live:'Live · OBD2',session:'Odczyt w tej sesji',saved:'Zapisany odczyt',import:'Import · bez weryfikacji'}[view.source];
  return <ScrollView style={c.screen} contentContainerStyle={[c.content,width>=900&&{paddingHorizontal:32}]}>
   <View style={c.top}><View style={{flex:1}}><Text style={c.kicker}>VEHICLESENSEX / KOKPIT</Text><Text accessibilityRole="header" style={c.title}>Samochód pod lupą.</Text></View><Action label="Diagnostyka" onPress={onClose}/></View>
@@ -60,7 +68,7 @@ export function DiagnosticCockpit({vehicle,saved,session=null,live=null,connecte
   <View style={[c.main,width>=900&&{flexDirection:'row'}]}>
    <View style={[c.vehicle,width>=900&&{flex:1}]}>
     <Text style={c.kicker}>AUTO WYBRANE W GARAŻU</Text><Text style={c.make}>{vehicle.make}</Text><Text style={c.model}>{vehicle.model}</Text><Text style={c.subtitle}>{vehicle.year} · {vehicle.engine}</Text>
-    <CockpitVehicle active={view.source==='live'} busy={busy} reduced={still} selected={selected} onSelect={setSelected}/>
+    <CockpitVehicle key={connected?'online':'offline'} active={view.source==='live'} speed={speed.source==='live'?speed.value:null} signalActive={signalActive} photo={photo} busy={busy} reduced={still} selected={selected} onSelect={setSelected}/>
     <View style={c.vehicleFoot}><Text style={c.label}>Zapisany przebieg</Text><Text style={c.subtitle}>{number(vehicle.mileage)} km</Text></View>
     <Text style={c.fine}>Profil i zdjęcie wybierasz w garażu. Same odczyty parametrów nie potwierdzają tożsamości podłączonego auta — porównaj VIN.</Text>
    </View>
@@ -69,7 +77,7 @@ export function DiagnosticCockpit({vehicle,saved,session=null,live=null,connecte
   <View style={c.focusPanel}><Text style={c.label}>{{rpm:'Silnik · obroty',coolantC:'Chłodzenie · temperatura płynu',voltageV:'Zasilanie · napięcie adaptera',faults:'Kody z pełnego raportu ECU'}[selected]}</Text><Text style={c.subtitle}>{selected==='faults'?(view.faults?`${view.faults.count} kodów · ${view.faults.partial?'odczyt częściowy':'trzy statusy odczytane'}`:'Brak pełnego odczytu kodów'):view.parameters[selected]===null?'Ten parametr nie został odczytany.':`${number(view.parameters[selected]!,selected==='voltageV'?1:0)} ${cockpitMetrics.find(metric=>metric.key===selected)?.unit}`}</Text><Text style={c.fine}>{selected==='voltageV'?'Napięcie mierzy adapter; to nie jest test akumulatora.':selected==='faults'?'Brak kodów nie potwierdza sprawności wszystkich układów.':'Wartość dotyczy wybranego źródła. Schemat nie pokazuje faktycznego położenia części.'}</Text></View>
   <CockpitTelemetry view={view} session={session} samples={samples} now={now} selectedPids={livePids} onSelection={onLivePids} disabled={busy||!connected}/>
   <CockpitDetails report={view.report}/>
-  <CockpitIdentity key={`${vehicle.id}:${vehicle.make}:${vehicle.model}:${vehicle.year}`} vehicle={vehicle} onReadVin={onReadVin} canReadVin={canReadVin} busy={busy}/>
+  <CockpitIdentity key={`${vehicle.id}:${vehicle.make}:${vehicle.model}:${vehicle.year}`} vehicle={vehicle} onReadVin={onReadVin} canReadVin={canReadVin} busy={busy} choice={choice}/>
 
   <View style={c.report}>
    <View style={c.reportTop}><Text accessibilityRole="header" style={c.reportTitle}>Diagnostyka sterownika</Text><Text style={c.scope}>{view.scope}</Text></View>
