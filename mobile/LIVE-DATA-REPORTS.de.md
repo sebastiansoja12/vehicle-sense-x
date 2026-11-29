@@ -12,6 +12,8 @@ ATRV ist Adapterspannung. ECU-Spannung aus PID 42 ist ein separater Parameter, w
 
 Der Export lehnt gemischte Fahrzeuge, Adapter, ECU-Bereiche sowie ungültige Messungen und Zeitstempel ab. VIN, Kennzeichen, GPS, Codes, ECU-Identifikation und private Notizen werden ausgelassen. Adapter- oder Fahrzeugnamen können den Benutzer weiterhin identifizieren; Datei vor dem Teilen prüfen. Daten werden nicht automatisch gesendet.
 
-Diese Berichte sind eine Quelländerung auf main nach dd64fcd. Zuvor geprüfte native 0.6.0-Pakete aus dd64fcd enthalten die Funktion nicht und benötigen einen weiteren Build. Physische Adaptertests und natives PDF-Teilen wurden nicht durchgeführt.
+Geprüfte Pakete 0.6.1/Build 9 aus Quelle 69bfb29 enthalten Sitzungsberichte. Ältere 0.6.0-Pakete aus dd64fcd enthalten diese Funktion nicht. Physische Adaptertests und natives PDF-Teilen wurden nicht durchgeführt.
 
 [Prüfergebnisse](../docs/verification/2026-11-28-live-session-reports.de.md)
+
+[Buildbericht](../docs/verification/2026-11-29-adapter-native-builds.de.md)

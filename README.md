@@ -2,7 +2,9 @@
 
 # VehicleSenseX
 
-Aplikacja mobilna do diagnostyki OBD2, prowadzenia garażu, rejestrowania tras i kontroli kosztów samochodu. Bieżąca wersja źródłowa: 0.6.0. React Native 0.88.1, Expo SDK 58, React 19.3 i TypeScript 6. Garaż startuje pusty; pomiary pochodzą z urządzenia lub wpisów właściciela.
+Zweryfikowane pakiety 0.6.1/build 9 ze źródła 69bfb29 zawierają automatyczne rozpoznawanie adaptera: podpisane APK/AAB Androida i iOS Release na symulator. [Raport kompilacji](docs/verification/2026-11-29-adapter-native-builds.md)
+
+Aplikacja mobilna do diagnostyki OBD2, prowadzenia garażu, rejestrowania tras i kontroli kosztów samochodu. Bieżąca wersja źródłowa: 0.6.1. React Native 0.88.1, Expo SDK 58, React 19.3 i TypeScript 6. Garaż startuje pusty; pomiary pochodzą z urządzenia lub wpisów właściciela.
 
 [Dokumentacja PL/EN/DE](docs/README.md) · [Instrukcja aplikacji](mobile/README.md) · [Kompilacje i wydanie](mobile/RELEASE.md)
 

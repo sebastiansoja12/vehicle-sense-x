@@ -1,0 +1,72 @@
+{
+  "id": "833d4318-7d3a-4378-bdd5-0c82f5a22fdb",
+  "status": "FINISHED",
+  "completedAt": "2026-11-28T19:16:25.901Z",
+  "gitCommitHash": "69bfb295eb2967bf12fca42e452ead984c81a4cf",
+  "platform": "IOS",
+  "buildProfile": "native-check",
+  "appVersion": "0.6.1",
+  "appBuildVersion": "9",
+  "artifact": "VehicleSenseX-0.6.1-ios-simulator.tar.gz",
+  "bytes": 29073819,
+  "sha256": "9b25389ad153c92d19396b389edfb54367789856b68749a3bb24a26d6bfe6d55",
+  "runtimeTestedOnDevice": false,
+  "version": "0.6.1",
+  "buildNumber": "9",
+  "bundleIdentifier": "com.vehiclesensex.app",
+  "minimumOS": "16.4",
+  "sdk": "iphonesimulator27.1",
+  "usageDescriptionKeys": [
+    "NSBluetoothAlwaysUsageDescription",
+    "NSLocalNetworkUsageDescription",
+    "NSLocationWhenInUseUsageDescription",
+    "NSPhotoLibraryUsageDescription"
+  ],
+  "backgroundModes": [],
+  "signature": "ad-hoc simulator; no Apple team",
+  "storeIpa": false,
+  "carPlay": {
+    "enabled": false,
+    "sceneRegistered": false,
+    "entitlementPresent": false
+  },
+  "architectures": [
+    "x86_64",
+    "arm64"
+  ],
+  "nativeClassesVerified": [
+    "BlePlx",
+    "TcpSockets",
+    "TcpSocketClient",
+    "ExpoSpeech",
+    "VehicleRadio",
+    "VehicleCarPlayStore"
+  ],
+  "javascript": {
+    "bytes": 4347132,
+    "hermes": true,
+    "diagnosticMarkers": [
+      "readFreezeFrame",
+      "readIdentification",
+      "parseCalibrationIds",
+      "VehicleRadio",
+      "detectWifiProfile",
+      "automaticBleProfile",
+      "adapterDisplayName",
+      "vehiclesensex:last-transport:v1",
+      "vehiclesensex-live-session",
+      "Rozszerzony skan diagnostyczny"
+    ]
+  },
+  "privacyManifestCount": 15,
+  "trackingDomains": [],
+  "sourceArchive": {
+    "source": "69bfb295eb2967bf12fca42e452ead984c81a4cf",
+    "buildInputFiles": 183,
+    "allInputsMatchGitBlobs": true,
+    "onlyMobileBuildInputs": true,
+    "rootAppJsonExcluded": true,
+    "version": "0.6.1",
+    "buildNumber": 9
+  }
+}

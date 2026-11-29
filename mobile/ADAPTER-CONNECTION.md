@@ -14,8 +14,10 @@ Połącz telefon z siecią Wi-Fi adaptera w ustawieniach systemu i wróć do apl
 
 Dane ręczne są ukryte domyślnie. Są potrzebne tylko przy nietypowym adresie Wi-Fi lub niejednoznacznym profilu BLE. Nie skanujemy całej sieci i nie zakładamy, że dowolne radio Bluetooth jest adapterem OBD. Samo wykrycie nazwy lub ELM327 nie potwierdza zgodności z samochodem: po połączeniu wymagamy rzeczywistej odpowiedzi ECU. Kilka sterowników nadal wymaga świadomego wyboru zakresu. iOS nie udostępnia ogólnego Classic/SPP.
 
-Anulowanie zamyka próbę i blokuje kolejne połączenia po spóźnionym wczytaniu modułu lub odpowiedzi. Profil jest zapamiętywany po udanym uruchomieniu diagnostyki. Nie ma połączenia ani skanowania w tle przy samym otwarciu modułu. Nie wykonano testu fizycznego adaptera ani uprawnień telefonu; istniejące pakiety dd64fcd wymagają nowej kompilacji, aby zawierały ten ekran.
+Anulowanie zamyka próbę i blokuje kolejne połączenia po spóźnionym wczytaniu modułu lub odpowiedzi. Profil jest zapamiętywany po udanym uruchomieniu diagnostyki. Nie ma połączenia ani skanowania w tle przy samym otwarciu modułu. Pakiety 0.6.1/build 9 ze źródła 69bfb29 zawierają ten ekran. Nie wykonano testu fizycznego adaptera ani uprawnień telefonu.
 
 [OBDLink default](https://www.obdlink.com/mxwf/troubleshooting-guide/)
 
 [Wyniki weryfikacji](../docs/verification/2026-11-28-automatic-adapter.md)
+
+[Raport kompilacji](../docs/verification/2026-11-29-adapter-native-builds.md)

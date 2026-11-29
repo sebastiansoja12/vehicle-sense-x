@@ -2,7 +2,9 @@
 
 # VehicleSenseX
 
-Eine mobile App für OBD2-Diagnose, Fahrzeugakten, Fahrtenaufzeichnung und Besitzkosten. Aktuelle Quellversion: 0.6.0. React Native 0.88.1, Expo SDK 58, React 19.3 und TypeScript 6. Die Garage startet leer; Messwerte stammen vom Gerät oder von Einträgen des Besitzers.
+Geprüfte Pakete 0.6.1/Build 9 aus Quelle 69bfb29 enthalten automatische Adaptererkennung: signierte Android-APK/AAB und iOS Release für den Simulator. [Buildbericht](docs/verification/2026-11-29-adapter-native-builds.de.md)
+
+Eine mobile App für OBD2-Diagnose, Fahrzeugakten, Fahrtenaufzeichnung und Besitzkosten. Aktuelle Quellversion: 0.6.1. React Native 0.88.1, Expo SDK 58, React 19.3 und TypeScript 6. Die Garage startet leer; Messwerte stammen vom Gerät oder von Einträgen des Besitzers.
 
 [Dokumentation PL/EN/DE](docs/README.de.md) · [App-Anleitung](mobile/README.de.md) · [Builds und Release](mobile/RELEASE.de.md)
 

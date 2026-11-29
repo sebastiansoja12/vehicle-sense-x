@@ -12,6 +12,8 @@ ATRV jest napięciem adaptera. Napięcie ECU z PID 42 jest osobnym parametrem, j
 
 Eksport odrzuca mieszane pojazdy, adaptery, zakresy ECU, nieprawidłowe pomiary i daty. Pola VIN, tablic, GPS, kodów, identyfikacji ECU i prywatnych notatek są pomijane. Tekst nazwy adaptera lub pojazdu może nadal identyfikować użytkownika; sprawdź plik przed udostępnieniem. Dane nie są wysyłane automatycznie.
 
-Nowe raporty są zmianą źródeł na main po dd64fcd. Wcześniej zweryfikowane pakiety natywne 0.6.0 ze źródła dd64fcd nie zawierają tej funkcji; wymagają kolejnej kompilacji. Nie wykonano fizycznego testu adaptera ani natywnego udostępniania PDF.
+Zweryfikowane pakiety 0.6.1/build 9 ze źródła 69bfb29 zawierają raporty sesji. Starsze pakiety 0.6.0 ze źródła dd64fcd nie zawierają tej funkcji. Nie wykonano fizycznego testu adaptera ani natywnego udostępniania PDF.
 
 [Wyniki weryfikacji](../docs/verification/2026-11-28-live-session-reports.md)
+
+[Raport kompilacji](../docs/verification/2026-11-29-adapter-native-builds.md)

@@ -14,8 +14,10 @@ Join the adapter Wi-Fi network in system settings and return to the app. Automat
 
 Manual details are hidden by default and needed only for a nonstandard Wi-Fi endpoint or ambiguous BLE profile. No full network scan is performed, and an ordinary Bluetooth radio is not assumed to be an OBD adapter. A discovered name or ELM327 response does not establish vehicle compatibility: connection still requires an actual ECU response. Multiple controllers still require a deliberate scope choice. Generic Classic/SPP is not available on iOS.
 
-Cancellation closes probing and prevents later connections after delayed module loading or responses. Profiles are remembered after diagnostics starts successfully. Simply opening the module starts no connection or background scan. Physical adapters and phone permissions have not been tested; existing dd64fcd packages require rebuilding to contain this screen.
+Cancellation closes probing and prevents later connections after delayed module loading or responses. Profiles are remembered after diagnostics starts successfully. Simply opening the module starts no connection or background scan. The 0.6.1/build 9 packages from source 69bfb29 contain this screen. Physical adapters and phone permissions have not been tested.
 
 [OBDLink default](https://www.obdlink.com/mxwf/troubleshooting-guide/)
 
 [Verification results](../docs/verification/2026-11-28-automatic-adapter.en.md)
+
+[Build report](../docs/verification/2026-11-29-adapter-native-builds.en.md)

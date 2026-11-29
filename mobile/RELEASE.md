@@ -2,7 +2,7 @@
 
 # Wydanie VehicleSenseX 0.6.1
 
-Wersja 0.6.1/build 9 zawiera wybór adaptera po nazwie, automatyczną konfigurację BLE i wykrywanie standardowego lub zapamiętanego profilu Wi-Fi. Zawiera również raporty sesji Live Data, aktualny kokpit i nawigację zatwierdzone na main. Nowe pakiety 0.6.1/build 9 z automatycznym rozpoznawaniem adaptera i raportami sesji Live Data są przygotowywane i będą weryfikowane przed uznaniem za gotowe do testów urządzenia. Podpisane IPA wymaga aktywnego konta Apple Developer.
+Wersja 0.6.1/build 9 ze źródła 69bfb29 zawiera automatyczne rozpoznawanie adaptera, raporty sesji Live Data i zatwierdzony kokpit. Podpisane APK/AAB oraz iOS Release na symulator zostały zbudowane i zweryfikowane. Podpisane IPA do App Store nadal wymaga aktywnego konta Apple Developer; testy fizycznego adaptera i telefonu pozostają do wykonania. [Raport kompilacji](../docs/verification/2026-11-29-adapter-native-builds.md)
 
 Źródło 0.6.0/build 8 dodaje osobny pełny skan CAN z CALID, CVN i nazwą sterownika. Zachowano kokpit, gotowość emisji, temperaturę oleju i porównania warsztatowe z main. [Instrukcja i zakres](ECU-IDENTIFICATION.md)
 

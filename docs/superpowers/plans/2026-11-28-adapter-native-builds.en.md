@@ -12,7 +12,7 @@ Check source tests, types, lint, PL/EN/DE documentation, exports, signatures, ve
 
 ## Steps
 
-- [ ] 0.6.1/build 9; main; source tests; typecheck; lint; PL/EN/DE.
-- [ ] EAS preview APK; production AAB; native-check iOS simulator.
-- [ ] SHA-256; signatures; native modules; Hermes; 16 KB; privacy.
-- [ ] PL/EN/DE verification; commit; push main.
+- [x] 0.6.1/build 9; main; source tests; typecheck; lint; PL/EN/DE.
+- [x] EAS preview APK; production AAB; native-check iOS simulator.
+- [x] SHA-256; signatures; native modules; Hermes; 16 KB; privacy.
+- [x] PL/EN/DE verification; commit; push main.

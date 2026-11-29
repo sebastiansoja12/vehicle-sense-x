@@ -2,6 +2,8 @@
 
 # Dokumentacja VehicleSenseX
 
+Zweryfikowane pakiety 0.6.1/build 9 ze źródła 69bfb29 zawierają automatyczne rozpoznawanie adaptera: podpisane APK/AAB Androida i iOS Release na symulator. [Raport kompilacji](verification/2026-11-29-adapter-native-builds.md)
+
 Pełne wersje polska, angielska i niemiecka mają ten sam zakres i polecenia. Plik bez przyrostka jest wersją polską; sąsiednie pliki `.en.md` i `.de.md` zawierają tłumaczenia. Datowane plany i dzienniki opisują stan z danego etapu; aktualnego wyniku wydania szukaj w instrukcji wydania i raporcie kompilacji.
 
 Przy zmianie dokumentacji zaktualizuj wszystkie trzy wersje i odnośniki językowe. Nie tłumacz poleceń, identyfikatorów API, nazw plików, adresów ani składni danych. Instrukcje `AGENTS.md`, oryginalne licencje i raporty JSON zachowują składnię źródłową; opisy wyników są dostępne w trzech językach.

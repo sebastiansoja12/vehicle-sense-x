@@ -12,6 +12,8 @@ ATRV is adapter voltage. ECU voltage from PID 42 is a separate parameter when se
 
 Export rejects mixed vehicles, adapters, ECU scopes, invalid measurements and timestamps. VIN, plates, GPS, codes, ECU identification and private notes are omitted. Adapter or vehicle names can still identify the user; inspect the file before sharing. Data is not sent automatically.
 
-These reports are a source change on main after dd64fcd. Previously verified native 0.6.0 packages from dd64fcd do not include this feature and need another build. Physical adapter and native PDF sharing tests have not been performed.
+Verified 0.6.1/build 9 packages from source 69bfb29 include session reports. Older 0.6.0 packages from dd64fcd do not include this feature. Physical adapter and native PDF sharing tests have not been performed.
 
 [Verification results](../docs/verification/2026-11-28-live-session-reports.en.md)
+
+[Build report](../docs/verification/2026-11-29-adapter-native-builds.en.md)

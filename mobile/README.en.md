@@ -2,7 +2,9 @@
 
 # VehicleSenseX — mobile app
 
-React Native 0.88.1, Expo SDK 58, React 19.3 and TypeScript 6. Source version 0.6.0. The personal garage starts empty; the app has no demo mode, sample vehicle or measurement generator. A separate earlier HTML prototype is retained in the parent directory.
+Verified 0.6.1/build 9 packages from source 69bfb29 include automatic adapter recognition: signed Android APK/AAB and iOS Release for the simulator. [Build report](../docs/verification/2026-11-29-adapter-native-builds.en.md)
+
+React Native 0.88.1, Expo SDK 58, React 19.3 and TypeScript 6. Source version 0.6.1. The personal garage starts empty; the app has no demo mode, sample vehicle or measurement generator. A separate earlier HTML prototype is retained in the parent directory.
 
 Source 0.6.0/build 8 adds a separate full CAN scan with CALID, CVN and controller name. Cockpit, emissions readiness, oil temperature and workshop comparisons from main are preserved. [Guide and scope](ECU-IDENTIFICATION.en.md)
 
