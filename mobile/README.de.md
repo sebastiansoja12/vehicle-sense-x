@@ -143,3 +143,5 @@ CarPlay/Android Auto können mit kompatiblem Radio ohne OBD2-Adapter funktionier
 [Verbrauchsdiagramme, Bauteilpläne und Öl](CONSUMPTION-MAINTENANCE.de.md)
 
 [Fahrtenbuch](TRIP-JOURNAL.de.md): Monats-, Quellen- und Namensfilter, Summen mit Angaben zu fehlenden Daten sowie CSV- und PDF/HTML-Export der gesamten Auswahl. Im Quellcode nach 0.6.1/Build 9 verfügbar.
+
+[Fahrdatenqualität](DRIVING-QUALITY.de.md): Zeitabdeckung mit gültigem GPS und gemessenen Geschwindigkeiten, Durchschnitt gültiger Abschnitte sowie Kontext für Beschleunigungs- und Bremszahlen. Im Quellcode nach 0.6.1/Build 9 verfügbar.

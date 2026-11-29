@@ -143,3 +143,5 @@ CarPlay/Android Auto mogą działać z kompatybilnym radiem bez adaptera OBD2 �
 [Wykresy spalania, harmonogram części i olej](CONSUMPTION-MAINTENANCE.md)
 
 [Dziennik podróży](TRIP-JOURNAL.md): filtry miesiąca, źródła i nazwy, sumy z oznaczeniem braków oraz eksport całego wyboru do CSV i PDF/HTML. Zmiana dostępna w kodzie źródłowym po 0.6.1/build 9.
+
+[Jakość danych jazdy](DRIVING-QUALITY.md): udział czasu z poprawnym GPS i zmierzonymi prędkościami, średnia z poprawnych odcinków oraz kontekst liczby przyspieszeń i hamowań. Dostępne w źródłach po 0.6.1/build 9.
