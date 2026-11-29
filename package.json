@@ -5,9 +5,12 @@
   "type": "module",
   "description": "VehicleSenseX mobile vehicle diagnostics and ownership tracking",
   "scripts": {
-    "start": "npm run start --prefix mobile",
+    "start": "npm --prefix mobile run start --",
     "test": "node --test tests.mjs tests/*.test.mjs",
-    "prototype": "python3 -m http.server 5173 --bind 127.0.0.1"
+    "prototype": "python3 -m http.server 5173 --bind 127.0.0.1",
+    "ios": "npm --prefix mobile run ios --",
+    "android": "npm --prefix mobile run android --",
+    "web": "npm --prefix mobile run web --"
   },
   "dependencies": {
     "expo": "^58.0.26"
