@@ -145,3 +145,5 @@ CarPlay/Android Auto can work with a compatible radio without an OBD2 adapter â€
 [Trip journal](TRIP-JOURNAL.en.md): month, source and name filters, totals with missing-data coverage and full-selection CSV and PDF/HTML exports. Available in source after 0.6.1/build 9.
 
 [Driving data quality](DRIVING-QUALITY.en.md): valid GPS and measured-speed time coverage, valid-segment average speed and context for acceleration and braking counts. Available in source after 0.6.1/build 9.
+
+[Combined ownership costs](OWNERSHIP-LEDGER.en.md): fuel, service and expense categories, original-record editing and full monthly selection CSV/PDF/HTML export. Available in source after 0.6.1/build 9.
