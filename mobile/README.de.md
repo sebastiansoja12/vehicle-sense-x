@@ -141,3 +141,5 @@ CarPlay/Android Auto können mit kompatiblem Radio ohne OBD2-Adapter funktionier
 [Cockpit, eigenes Fahrzeugfoto und CarPlay-/Android-Auto-Grenzen](COCKPIT.de.md)
 
 [Verbrauchsdiagramme, Bauteilpläne und Öl](CONSUMPTION-MAINTENANCE.de.md)
+
+[Fahrtenbuch](TRIP-JOURNAL.de.md): Monats-, Quellen- und Namensfilter, Summen mit Angaben zu fehlenden Daten sowie CSV- und PDF/HTML-Export der gesamten Auswahl. Im Quellcode nach 0.6.1/Build 9 verfügbar.

@@ -141,3 +141,5 @@ CarPlay/Android Auto can work with a compatible radio without an OBD2 adapter â€
 [Cockpit, owner vehicle photo and CarPlay/Android Auto limits](COCKPIT.en.md)
 
 [Consumption charts, component schedules and oil](CONSUMPTION-MAINTENANCE.en.md)
+
+[Trip journal](TRIP-JOURNAL.en.md): month, source and name filters, totals with missing-data coverage and full-selection CSV and PDF/HTML exports. Available in source after 0.6.1/build 9.

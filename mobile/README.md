@@ -141,3 +141,5 @@ CarPlay/Android Auto mogą działać z kompatybilnym radiem bez adaptera OBD2 �
 [Kokpit, własne zdjęcie auta i ograniczenia CarPlay/Android Auto](COCKPIT.md)
 
 [Wykresy spalania, harmonogram części i olej](CONSUMPTION-MAINTENANCE.md)
+
+[Dziennik podróży](TRIP-JOURNAL.md): filtry miesiąca, źródła i nazwy, sumy z oznaczeniem braków oraz eksport całego wyboru do CSV i PDF/HTML. Zmiana dostępna w kodzie źródłowym po 0.6.1/build 9.
