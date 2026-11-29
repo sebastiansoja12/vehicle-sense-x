@@ -77,7 +77,7 @@ function CockpitView({vehicle,saved,session=null,live=null,connected=false,strea
   <View style={c.focusPanel}><Text style={c.label}>{{rpm:'Silnik · obroty',coolantC:'Chłodzenie · temperatura płynu',voltageV:'Zasilanie · napięcie adaptera',faults:'Kody z pełnego raportu ECU'}[selected]}</Text><Text style={c.subtitle}>{selected==='faults'?(view.faults?`${view.faults.count} kodów · ${view.faults.partial?'odczyt częściowy':'trzy statusy odczytane'}`:'Brak pełnego odczytu kodów'):view.parameters[selected]===null?'Ten parametr nie został odczytany.':`${number(view.parameters[selected]!,selected==='voltageV'?1:0)} ${cockpitMetrics.find(metric=>metric.key===selected)?.unit}`}</Text><Text style={c.fine}>{selected==='voltageV'?'Napięcie mierzy adapter; to nie jest test akumulatora.':selected==='faults'?'Brak kodów nie potwierdza sprawności wszystkich układów.':'Wartość dotyczy wybranego źródła. Schemat nie pokazuje faktycznego położenia części.'}</Text></View>
   <CockpitTelemetry view={view} session={session} samples={samples} now={now} selectedPids={livePids} onSelection={onLivePids} disabled={busy||!connected}/>
   <CockpitDetails report={view.report}/>
-  <CockpitIdentity key={`${vehicle.id}:${vehicle.make}:${vehicle.model}:${vehicle.year}`} vehicle={vehicle} onReadVin={onReadVin} canReadVin={canReadVin} busy={busy} choice={choice}/>
+  <CockpitIdentity key={`${vehicle.id}:${vehicle.make}:${vehicle.model}:${vehicle.year}`} vehicle={vehicle} onReadVin={onReadVin} canReadVin={canReadVin} busy={busy} choice={choice} reduced={still}/>
 
   <View style={c.report}>
    <View style={c.reportTop}><Text accessibilityRole="header" style={c.reportTitle}>Diagnostyka sterownika</Text><Text style={c.scope}>{view.scope}</Text></View>
