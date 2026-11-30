@@ -6,7 +6,7 @@ import type {LiveSessionExport} from './live-report';
 import {parameterDefinitions,parameterByPid,pidHex} from './parameters';
 import {liveSeries,LIVE_HISTORY_LIMIT} from './live-history';
 import {Button,Note,Stat,number} from '../ui';
-import {styles as s,colors} from '../theme';
+import {useTheme} from '../theme';
 
 type Props={
  supportedPids:number[];selectedPids:number[];onSelection:(pids:number[])=>void;
@@ -14,7 +14,7 @@ type Props={
  disabled:boolean;connected:boolean;history:LiveHistorySample[];
  onExport:(format:LiveSessionExport)=>void;onReset:()=>void;
 };
-export function LiveDataPanel(p:Props) {
+export function LiveDataPanel(p:Props) {const {styles:s,colors}=useTheme();
  const[picker,setPicker]=useState(false),[query,setQuery]=useState(''),[chartPid,setChartPid]=useState<number|null>(null);
  const available=parameterDefinitions.filter(d=>p.supportedPids.includes(d.pid));
  const q=query.trim().toLocaleLowerCase('pl');
@@ -25,9 +25,9 @@ export function LiveDataPanel(p:Props) {
  return <View style={{gap:14,marginTop:14}}>
   <View style={s.between}><Text style={[s.body,{flex:1}]}>Live Data · {p.live?'odczyt aktywny':'wstrzymany'}</Text><Switch accessibilityLabel="Odczytuj wybrane parametry Live Data" value={p.live} disabled={p.disabled||!p.connected} onValueChange={p.onLive}/></View>
   <Text style={s.fine}>Przerwa po zakończeniu cyklu. Parametry odczytywane są kolejno; rzeczywiste tempo zależy od adaptera. Kody i pełny raport nie są odświeżane.</Text>
-  <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{[2,5,10].map(seconds=><Button key={seconds} label={`Co ${seconds} s${p.interval===seconds?' · wybrano':''}`} secondary={p.interval!==seconds} disabled={p.disabled} onPress={()=>p.onInterval(seconds)}/>)}</View>
+  <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{[2,5,10].map(seconds=><Button style={s.choiceButton} key={seconds} label={`Co ${seconds} s${p.interval===seconds?' · wybrano':''}`} secondary={p.interval!==seconds} disabled={p.disabled} onPress={()=>p.onInterval(seconds)}/>)}</View>
   <Button label={`${picker?'Zwiń':'Wybierz'} parametry · ${p.selectedPids.length}/8`} secondary disabled={p.disabled} onPress={()=>setPicker(v=>!v)}/>
-  {picker&&<><TextInput accessibilityLabel="Szukaj parametru Live Data" placeholder="Nazwa lub PID" value={query} onChangeText={setQuery} maxLength={80} style={s.input}/>
+  {picker&&<><TextInput placeholderTextColor={colors.muted} accessibilityLabel="Szukaj parametru Live Data" placeholder="Nazwa lub PID" value={query} onChangeText={setQuery} maxLength={80} style={s.input}/>
    {shown.map(d=>{const selected=p.selectedPids.includes(d.pid);return <View key={d.pid} style={s.between}><View style={{flex:1}}><Text style={s.body}>{d.label}</Text><Text style={s.fine}>PID {pidHex(d.pid)} · {d.unit}</Text></View><Switch accessibilityLabel={`Live Data: ${d.label}, PID ${pidHex(d.pid)}`} value={selected} disabled={p.disabled||(!selected&&p.selectedPids.length>=8)} onValueChange={enabled=>p.onSelection(enabled?[...p.selectedPids,d.pid]:p.selectedPids.filter(pid=>pid!==d.pid))}/></View>;})}
    {available.length===0&&<Text style={s.muted}>ECU nie zgłosił obsługiwanych parametrów z katalogu.</Text>}
   </>}

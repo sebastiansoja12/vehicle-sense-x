@@ -6,10 +6,10 @@ import {repository} from './storage';
 import {EntryForm} from './EntryForm';
 import type {FormSelection} from './EntryForm';
 import {Button} from './ui';
-import {styles as s} from './theme';
+import {useTheme} from './theme';
 type AppContextValue={data:AppData;dataUpdatedAt:number;busy:boolean;commit:(change:(state:AppData)=>AppData)=>Promise<void>;openForm:(type:FormSelection['type'],recordId?:string)=>void;recordingVehicleId:string|null;setRecordingVehicleId:(id:string|null)=>void};
 const AppContext=createContext<AppContextValue|null>(null);
-export function AppProvider({children}:PropsWithChildren){
+export function AppProvider({children}:PropsWithChildren){const {styles:s}=useTheme();
  const [snapshot,setSnapshot]=useState<{data:AppData;updatedAt:number}|null>(null),[busy,setBusy]=useState(false),[loadError,setLoadError]=useState(''),[selection,setSelection]=useState<FormSelection|null>(null),[recordingVehicleId,setRecordingState]=useState<string|null>(null);
  const data=snapshot?.data??null;
  const writing=useRef(false),mounted=useRef(true),recording=useRef<string|null>(null);

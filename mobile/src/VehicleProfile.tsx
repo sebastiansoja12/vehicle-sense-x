@@ -2,8 +2,8 @@ import {Image,StyleSheet,Text,View} from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type {Vehicle} from './domain';
 import {number} from './ui';
-import {styles as s} from './theme';
-export function VehicleProfile({vehicle}:{vehicle:Vehicle}){
+import {useTheme} from './theme';
+export function VehicleProfile({vehicle}:{vehicle:Vehicle}){const {styles:s}=useTheme();
  const photo=vehicle.photos?.[0];
  return <View style={s.vehicle}>
   <View style={v.top}><Text style={v.kicker}>TWÓJ SAMOCHÓD</Text><View style={v.profileLabel}><View style={v.dot}/><Text style={v.profileText}>Profil w garażu</Text></View></View>

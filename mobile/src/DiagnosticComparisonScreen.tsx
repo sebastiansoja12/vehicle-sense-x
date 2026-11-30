@@ -11,12 +11,12 @@ import { ReadinessDetails } from './obd/ReadinessDetails';
 import { diagnosticComparisonHtml } from './reports';
 import { shareReport } from './file-export';
 import { Button, Empty, Note, Page, Section, Title, number } from './ui';
-import { styles as s } from './theme';
+import {useTheme} from './theme';
 
 function readingLabel(value: DiagnosticSnapshot) {
   return `${new Date(value.timestamp).toLocaleString('pl-PL')} · ${value.ecu ? `CAN ${value.ecu.responseId} / ${value.ecu.protocol}` : 'ECU niepotwierdzony'}`;
 }
-function ReadingDetails({ value, label }: { value: DiagnosticSnapshot; label: string }) {
+function ReadingDetails({ value, label }: { value: DiagnosticSnapshot; label: string }) {const {styles:s}=useTheme();
   return <Section title={label}>
     <Text style={[s.body, { marginTop: 14 }]}>{readingLabel(value)}</Text>
     <Text style={s.fine}>{value.source === 'obd' ? 'Zapisany odczyt OBD2' : 'Import · bez weryfikacji adaptera'} · {value.adapterName}</Text>
@@ -33,7 +33,7 @@ export function DiagnosticComparisonScreen() {
   const vehicle = data.vehicles.find(v => v.id === data.activeVehicleId);
   return vehicle ? <ComparisonForVehicle key={JSON.stringify([vehicle.id,requested?.beforeId,requested?.afterId])} vehicle={vehicle} requested={requested} /> : <Page><Title title="Porównanie diagnostyki" /><Empty title="Najpierw wybierz samochód" description="Porównujemy wyłącznie odczyty przypisane do tego samego auta." action={<Button label="Otwórz garaż" onPress={() => router.navigate('/garage')} />} /></Page>;
 }
-function ComparisonForVehicle({ vehicle, requested }: { vehicle: Vehicle; requested?: { beforeId: string; afterId: string } }) {
+function ComparisonForVehicle({ vehicle, requested }: { vehicle: Vehicle; requested?: { beforeId: string; afterId: string } }) {const {styles:s,colors}=useTheme();
   const { data } = useApp();
   const history = data.diagnostics.filter(s => s.vehicleId === vehicle.id).sort((a, b) => b.timestamp - a.timestamp || a.id.localeCompare(b.id));
   const [selection, setSelection] = useState(() => requested ?? selectDiagnosticPair(history, vehicle.id));
@@ -90,7 +90,7 @@ function ComparisonForVehicle({ vehicle, requested }: { vehicle: Vehicle; reques
       </Section>
       <Section title="Jak interpretować wynik?">{comparison.warnings.map(warning => <Text key={warning} style={[s.muted, { marginTop: 12 }]}>{warning}</Text>)}</Section>
       <Section title="Raport dla warsztatu">
-        <View style={[s.field, { marginTop: 16 }]}><Text style={s.label}>Objawy i warunki występowania · opcjonalnie</Text><TextInput accessibilityLabel="Objawy do raportu dla warsztatu" style={[s.input, { minHeight: 120, textAlignVertical: 'top' }]} value={symptoms} editable={!busy} onChangeText={setSymptoms} multiline maxLength={2000} placeholder="np. Szarpanie po rozgrzaniu, podczas przyspieszania. Kontrolka zapaliła się wczoraj." /><Text style={s.fine}>{symptoms.length}/2000 · opis nie jest zapisywany w garażu; opuszczenie ekranu może go usunąć.</Text></View>
+        <View style={[s.field, { marginTop: 16 }]}><Text style={s.label}>Objawy i warunki występowania · opcjonalnie</Text><TextInput placeholderTextColor={colors.muted} accessibilityLabel="Objawy do raportu dla warsztatu" style={[s.input, { minHeight: 120, textAlignVertical: 'top' }]} value={symptoms} editable={!busy} onChangeText={setSymptoms} multiline maxLength={2000} placeholder="np. Szarpanie po rozgrzaniu, podczas przyspieszania. Kontrolka zapaliła się wczoraj." /><Text style={s.fine}>{symptoms.length}/2000 · opis nie jest zapisywany w garażu; opuszczenie ekranu może go usunąć.</Text></View>
         <Text style={[s.muted, { marginBottom: 14 }]}>Raport zawiera dwa wybrane odczyty, opis auta i wpisane objawy. Pomijamy VIN, tablice, ślady GPS oraz historię serwisu. Nazwy adapterów i opis objawów zostaną wyeksportowane — sprawdź, czy nie zawierają danych osobowych.</Text>
         <Button label={busy ? 'Przygotowywanie raportu…' : Platform.OS === 'web' ? 'Pobierz porównanie HTML' : 'Udostępnij porównanie PDF'} disabled={busy} onPress={() => void exportReport(Date.now())} />
         <View style={{ gap: 12, marginTop: 16 }}><Button label="Znajdź warsztat w okolicy" secondary onPress={() => router.push('/workshops')} /><Button label="Otwórz historię serwisu" secondary onPress={() => router.push('/maintenance')} /></View>

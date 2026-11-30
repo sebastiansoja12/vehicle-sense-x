@@ -5,14 +5,14 @@ import {lookupVin} from './vin-client';
 import {decodedFieldLabels,normalizeDecodeVin} from './vin-decoder';
 import type {DecodedField,DecodedVehicleSource} from './vin-decoder';
 import {Button} from './ui';
-import {styles as s} from './theme';
+import {useTheme} from './theme';
 
 type Props={values:Record<string,string>;disabled:boolean;onApply:(source:DecodedVehicleSource,selected:DecodedField[],expected:Record<string,string>)=>void};
 export function VinLookup({values,disabled,onApply}:Props){
  let vin='';try{vin=normalizeDecodeVin(values.vin);}catch{}
  return <VinLookupSession key={`${vin}:${disabled}`} values={values} disabled={disabled} onApply={onApply} vin={vin}/>;
 }
-function VinLookupSession({values,disabled,onApply,vin}:Props&{vin:string}){
+function VinLookupSession({values,disabled,onApply,vin}:Props&{vin:string}){const {styles:s}=useTheme();
  const [consentedVin,setConsentedVin]=useState<string|null>(null),[running,setRunning]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('');
  const [preview,setPreview]=useState<{source:DecodedVehicleSource;expected:Record<string,string>}|null>(null),[selected,setSelected]=useState<DecodedField[]>([]);
  const request=useRef<AbortController|null>(null);
@@ -55,7 +55,7 @@ function VinLookupSession({values,disabled,onApply,vin}:Props&{vin:string}){
  </View>;
 }
 
-export function VehicleDecodeEvidence({source}:{source:DecodedVehicleSource|undefined}){
+export function VehicleDecodeEvidence({source}:{source:DecodedVehicleSource|undefined}){const {styles:s}=useTheme();
  if(!source)return null;
  return <View style={{gap:8,marginTop:12}}><Text style={s.body}>Zapisane źródło: NHTSA vPIC</Text><Text style={s.fine}>Pobrano {new Date(source.timestamp).toLocaleString('pl-PL')}. Poniższe wartości są nadal zgodne z zapisanym wynikiem; nie potwierdzają wyposażenia ani autentyczności pojazdu.</Text>{(Object.keys(source.fields) as DecodedField[]).map(key=><Text key={key} style={s.fine}>{decodedFieldLabels[key]}: {source.fields[key]}</Text>)}<Link href="https://vpic.nhtsa.dot.gov/api/" style={s.linkText}>O źródle NHTSA ›</Link></View>;
 }

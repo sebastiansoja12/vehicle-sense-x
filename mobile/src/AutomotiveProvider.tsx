@@ -5,7 +5,7 @@ import { useFocusEffect } from 'expo-router';
 import type { ServiceConfig } from './automotive-client';
 import { validateServiceConfig } from './automotive-client';
 import { Button, Note, Section } from './ui';
-import { styles as s } from './theme';
+import {useTheme} from './theme';
 
 const Context = createContext<{ config: ServiceConfig; session: number; configure: (value: ServiceConfig) => void } | null>(null);
 export function AutomotiveProvider({ children }: PropsWithChildren) {
@@ -22,7 +22,7 @@ export function ServiceConnection() {
   const { session } = useAutomotive();
   return <ConnectionForm key={session} />;
 }
-function ConnectionForm() {
+function ConnectionForm() {const {styles:s,colors}=useTheme();
   const { config, configure } = useAutomotive();
   const [endpoint, setEndpoint] = useState(config.endpoint), [token, setToken] = useState(config.token), [error, setError] = useState('');
   function save() {
@@ -31,14 +31,14 @@ function ConnectionForm() {
   }
   return <Section title="Warsztaty i ceny części · połączenie">
     <Text style={[s.muted, { marginVertical: 14 }]}>Usługi korzystają z prywatnego serwera VehicleSenseX. Wpisz jego adres i token dostępu otrzymany od administratora. Warsztaty nie wymagają klucza AI; ceny części wymagają aktywnego dostępu eBay na serwerze.</Text>
-    <View style={s.field}><Text style={s.label}>Adres serwera HTTPS</Text><TextInput accessibilityLabel="Adres serwera usług samochodowych" style={s.input} value={endpoint} onChangeText={setEndpoint} autoCapitalize="none" autoCorrect={false} keyboardType="url" maxLength={2048} placeholder="https://services.example.com" /></View>
-    <View style={s.field}><Text style={s.label}>Token aplikacji</Text><TextInput accessibilityLabel="Token usług samochodowych" style={s.input} value={token} onChangeText={setToken} autoCapitalize="none" autoCorrect={false} secureTextEntry maxLength={512} /></View>
+    <View style={s.field}><Text style={s.label}>Adres serwera HTTPS</Text><TextInput placeholderTextColor={colors.muted} accessibilityLabel="Adres serwera usług samochodowych" style={s.input} value={endpoint} onChangeText={setEndpoint} autoCapitalize="none" autoCorrect={false} keyboardType="url" maxLength={2048} placeholder="https://services.example.com" /></View>
+    <View style={s.field}><Text style={s.label}>Token aplikacji</Text><TextInput placeholderTextColor={colors.muted} accessibilityLabel="Token usług samochodowych" style={s.input} value={token} onChangeText={setToken} autoCapitalize="none" autoCorrect={false} secureTextEntry maxLength={512} /></View>
     <View style={{ gap: 12 }}><Button label="Użyj połączenia" onPress={save} /><Button label="Usuń token z sesji" secondary onPress={() => { setToken(''); configure({ endpoint: config.endpoint, token: '' }); }} /></View>
     <Text style={[s.fine, { marginTop: 12 }]}>Ustawienia i token pozostają w pamięci tej sesji, poza kopią garażu. Zapis ustawień nie sprawdza dostępu u dostawcy. Klucze eBay pozostają wyłącznie na serwerze.</Text>
     {error !== '' && <Text accessibilityRole="alert" style={s.error}>{error}</Text>}
   </Section>;
 }
-export function ServiceConsent({ value, onChange, children }: PropsWithChildren<{ value: boolean; onChange: (value: boolean) => void }>) {
+export function ServiceConsent({ value, onChange, children }: PropsWithChildren<{ value: boolean; onChange: (value: boolean) => void }>) {const {styles:s}=useTheme();
   return <View style={[s.row, { marginVertical: 18 }]}><Switch accessibilityLabel="Zgoda na wysłanie zapytania do usług samochodowych" value={value} onValueChange={onChange} /><Text style={[s.muted, { flex: 1 }]}>{children}</Text></View>;
 }
 export function ServiceSetupNote() {

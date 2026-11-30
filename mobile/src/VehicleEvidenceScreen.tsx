@@ -4,9 +4,9 @@ import { useApp } from './AppProvider';
 import { localDay } from './domain';
 import { buildVehicleEvidence, evidenceStatusLabels } from './vehicle-evidence';
 import { Button, Empty, Note, Page, Section, Title, number } from './ui';
-import { styles as s } from './theme';
+import {useTheme} from './theme';
 
-export function VehicleEvidenceScreen() {
+export function VehicleEvidenceScreen() {const {styles:s}=useTheme();
   const { data } = useApp(), vehicle = data.vehicles.find(v => v.id === data.activeVehicleId);
   if (!vehicle) return <Page><Title title="Audyt danych samochodu" /><Empty title="Najpierw wybierz samochód" description="Audyt sprawdza istniejące dane wybranego auta, bez zapytań do internetu." action={<Button label="Otwórz garaż" onPress={() => router.navigate('/garage')} />} /></Page>;
   const evidence = buildVehicleEvidence(data, vehicle.id, localDay());

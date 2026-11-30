@@ -7,10 +7,10 @@ import {buildRadioSummary} from './radio-summary';
 import type {AudioOutputs} from './radio-summary';
 import {useApp} from './AppProvider';
 import {localDay} from './domain';
-import { Button, Note, Page, Section, Title } from './ui';
-import { styles as s } from './theme';
+import { BackButton, Button, Note, Page, Section, Title } from './ui';
+import {useTheme} from './theme';
 
-export function ConnectionsScreen() {
+export function ConnectionsScreen() {const {styles:s}=useTheme();
   const app=useApp();
   const vehicle=app.data.vehicles.find(car=>car.id===app.data.activeVehicleId);
   const player = useMemo(() => createRadioTest(), []);
@@ -64,7 +64,7 @@ export function ConnectionsScreen() {
     setError('');try{await Linking.openURL(url);}catch{if(focused.current)setError('Nie udało się otworzyć instrukcji. Sprawdź połączenie z internetem.');}
   }
   return <Page>
-    <Button label="Wróć" secondary onPress={() => router.back()} />
+    <BackButton label="Wróć" onPress={() => router.back()} />
     <Title title="Radio i połączenia" subtitle="Dźwięk bez adaptera · CarPlay / Android Auto · OBD2" />
     <Note>Dźwięk, zapis tras GPS i podsumowanie garażu działają bez adaptera OBD2. Radio musi obsługiwać wybraną metodę połączenia; sam Bluetooth nie dodaje mu CarPlay ani Android Auto.</Note>
     <Section title="Radio Bluetooth">

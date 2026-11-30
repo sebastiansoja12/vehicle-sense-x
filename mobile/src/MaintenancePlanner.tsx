@@ -9,9 +9,9 @@ import type { MaintenanceInput } from './maintenance';
 import { MaintenanceField, MaintenanceModal } from './MaintenanceForms';
 import { RecordActions } from './RecordActions';
 import { Button, Empty, Note, Section, number } from './ui';
-import { colors, styles as s } from './theme';
+import {useTheme} from './theme';
 const newId = () => `maintenance-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-function PlanForm({ vehicle, today, previous, close }: { vehicle: Vehicle; today: string; previous?: Reminder; close: () => void }) {
+function PlanForm({ vehicle, today, previous, close }: { vehicle: Vehicle; today: string; previous?: Reminder; close: () => void }) {const {colors,styles:s}=useTheme();
   const app = useApp(), plan = previous?.schedule;
   const [input, setInput] = useState<MaintenanceInput>(() => ({ vehicleId: vehicle.id, component: plan?.component ?? 'engine-oil', action: plan?.action ?? 'replace', title: previous?.title ?? maintenanceComponents['engine-oil'], lastDate: plan?.lastDate ?? '', lastMileage: plan ? String(plan.lastMileage) : '', intervalMonths: plan?.intervalMonths == null ? '' : String(plan.intervalMonths), intervalKm: plan?.intervalKm == null ? '' : String(plan.intervalKm), source: plan?.source ?? '' }));
   const [error, setError] = useState(''), [saving, setSaving] = useState(false), [history, setHistory] = useState(false);
@@ -30,7 +30,7 @@ function PlanForm({ vehicle, today, previous, close }: { vehicle: Vehicle; today
     <Text style={[s.fine, { marginBottom: 20 }]}>Podaj co najmniej jeden interwał. Jeśli podasz oba, obowiązuje pierwsza osiągnięta granica. Plan nie potwierdza wykonania wcześniejszej naprawy ani zużycia części.</Text>
   </MaintenanceModal>;
 }
-function CompletionForm({ vehicle, reminder, today, close }: { vehicle: Vehicle; reminder: Reminder; today: string; close: () => void }) {
+function CompletionForm({ vehicle, reminder, today, close }: { vehicle: Vehicle; reminder: Reminder; today: string; close: () => void }) {const {styles:s}=useTheme();
   const app = useApp(), [input, setInput] = useState({ date: today, mileage: String(vehicle.mileage), cost: '', note: '' }), [error, setError] = useState(''), [saving, setSaving] = useState(false);
   async function submit() { if (saving || app.busy) return; setSaving(true); setError(''); try { await app.commit(state => recordMaintenance(state, reminder.id, input, newId(), newId(), today)); close(); } catch (e) { setError(e instanceof Error ? e.message : 'Nie udało się zapisać obsługi.'); } finally { setSaving(false); } }
   return <MaintenanceModal title="Zapisz wykonaną obsługę" busy={saving || app.busy} error={error} close={close} submit={() => void submit()} label="Zapisz serwis i następny termin">
@@ -39,7 +39,7 @@ function CompletionForm({ vehicle, reminder, today, close }: { vehicle: Vehicle;
     <Note>Zapis utworzy wpis serwisowy z podanym kosztem i kolejny termin od faktycznej daty/przebiegu. Jeśli masz już taki serwis, nie zapisuj go drugi raz — edytuj bazę harmonogramu według istniejącego wpisu.</Note>
   </MaintenanceModal>;
 }
-export function MaintenancePlanner({ vehicle, today }: { vehicle: Vehicle; today: string }) {
+export function MaintenancePlanner({ vehicle, today }: { vehicle: Vehicle; today: string }) {const {colors,styles:s}=useTheme();
   const app = useApp(), [form, setForm] = useState<{ mode: 'plan' | 'complete'; id?: string } | null>(null);
   const plans = app.data.reminders.filter(r => r.vehicleId === vehicle.id && !r.completed && r.schedule).map(r => ({ reminder: r, status: maintenanceStatus(r, vehicle.mileage, today) })).sort((a, b) => Number(b.status.due) - Number(a.status.due) || (a.status.remainingDays ?? Infinity) - (b.status.remainingDays ?? Infinity));
   const selected = form?.id ? app.data.reminders.find(r => r.id === form.id && r.vehicleId === vehicle.id && !r.completed) : undefined;

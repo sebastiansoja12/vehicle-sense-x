@@ -4,11 +4,11 @@ import {useState} from 'react';
 import {View,Text} from 'react-native';
 import type {DiagnosticSnapshot} from './types';
 import {Stat,Note,Button,number} from '../ui';
-import {styles as s} from '../theme';
+import {useTheme} from '../theme';
 import {DetailsToggle} from './DiagnosticDetails';
 const labels={stored:'Zapisane',pending:'Oczekujące',permanent:'Trwałe'};
 
-function ParameterGrid({parameters:p}:{parameters:DiagnosticSnapshot['parameters']}) {
+function ParameterGrid({parameters:p}:{parameters:DiagnosticSnapshot['parameters']}) {const {styles:s}=useTheme();
  return <View style={s.stats}>
   <Stat label="Obroty silnika" value={p.rpm===null?'—':number(p.rpm)} unit="rpm"/>
   <Stat label="Płyn chłodzący" value={p.coolantC===null?'—':number(p.coolantC)} unit="°C"/>
@@ -16,7 +16,7 @@ function ParameterGrid({parameters:p}:{parameters:DiagnosticSnapshot['parameters
   <Stat label="Napięcie adaptera" value={p.voltageV===null?'—':number(p.voltageV,1)} unit="V"/>
  </View>;
 }
-export function Snapshot({value,expanded=false}:{value:DiagnosticSnapshot;expanded?:boolean}) {
+export function Snapshot({value,expanded=false}:{value:DiagnosticSnapshot;expanded?:boolean}) {const {styles:s}=useTheme();
  const[open,setOpen]=useState(expanded);
  return <View style={{gap:12,marginTop:12}}>
   <Text style={s.fine}>{new Date(value.timestamp).toLocaleString('pl-PL')} · {value.source==='obd'?'Odczyt OBD2':'Import · bez weryfikacji adaptera'}</Text>

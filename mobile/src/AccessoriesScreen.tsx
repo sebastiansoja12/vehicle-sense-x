@@ -8,12 +8,12 @@ import type {Vehicle} from './domain';
 import {accessoryBrands,accessoryCategories,accessorySearchUrl,recommendAccessories} from './accessories';
 import type {AccessoryCategory} from './accessories';
 import {BackButton,Button,Empty,Note,Page,Section,Title,displayDate} from './ui';
-import {colors,styles as s} from './theme';
+import {useTheme,useThemeStyles,type ThemeColors} from './theme';
 
 const icons={protection:'shield-checkmark-outline',transport:'bicycle-outline',comfort:'briefcase-outline',care:'sparkles-outline'} as const;
 const categories=Object.keys(accessoryCategories) as AccessoryCategory[];
 
-function VehicleAccessories({vehicle}:{vehicle:Vehicle}){
+function VehicleAccessories({vehicle}:{vehicle:Vehicle}){const {colors,styles:s}=useTheme();const a=useThemeStyles(makeAStyles);
  const {width}=useWindowDimensions();
  const [category,setCategory]=useState<AccessoryCategory>('all');
  const [query,setQuery]=useState('');
@@ -51,7 +51,7 @@ function VehicleAccessories({vehicle}:{vehicle:Vehicle}){
    <TextInput accessibilityLabel="Szukaj akcesoriów" placeholder="np. mata, rowery, bagażnik" placeholderTextColor={colors.muted} style={s.input} value={query} onChangeText={setQuery} maxLength={100} autoCorrect={false} returnKeyType="search"/>
    <View style={a.filters}>
     {categories.map(value=><Pressable key={value} accessibilityRole="button" accessibilityLabel={`Kategoria: ${accessoryCategories[value]}${category===value?' · wybrano':''}`} accessibilityState={{selected:category===value}} onPress={()=>setCategory(value)} style={[a.filter,category===value&&a.filterSelected]}>
-     <Text style={[a.filterText,category===value&&{color:'#fff'}]}>{accessoryCategories[value]}</Text>
+     <Text style={[a.filterText,category===value&&{color:colors.onPrimary}]}>{accessoryCategories[value]}</Text>
     </Pressable>)}
    </View>
    <Text accessibilityLiveRegion="polite" style={s.fine}>Wyniki: {items.length} · {brand?.name??vehicle.make}</Text>
@@ -62,8 +62,8 @@ function VehicleAccessories({vehicle}:{vehicle:Vehicle}){
     </View>
     <Text style={s.body}>{item.reason}</Text>
     <View style={a.check}><Text style={[s.fine,{fontWeight:'600',color:colors.ink}]}>PRZED ZAKUPEM</Text><Text style={s.muted}>{item.check}</Text></View>
-    <Button label="Szukaj ofert na Allegro ↗" onPress={()=>void openSource(accessorySearchUrl(vehicle,item))}/>
-    {catalog&&<Button label={`Katalog producenta · ${item.source?.label??brand?.name} ↗`} secondary onPress={()=>void openSource(item.source?.url??catalog.url)}/>}
+    <View style={{marginTop:'auto',gap:12}}><Button label="Szukaj ofert na Allegro ↗" onPress={()=>void openSource(accessorySearchUrl(vehicle,item))}/>
+    {catalog&&<Button label={`Katalog producenta · ${item.source?.label??brand?.name} ↗`} secondary onPress={()=>void openSource(item.source?.url??catalog.url)}/>}</View>
    </View>)}</View>}
    {failedUrl!==''&&<View style={a.error}><Text accessibilityRole="alert" style={s.error}>Nie udało się otworzyć strony. Spróbuj ponownie lub skopiuj adres do przeglądarki.</Text><Text selectable style={s.muted}>{failedUrl}</Text><Button label="Ponów otwarcie strony" secondary onPress={()=>void openSource(failedUrl)}/></View>}
   </Section>
@@ -84,15 +84,15 @@ export function AccessoriesScreen(){
  return <VehicleAccessories key={`${vehicle.id}-${vehicle.make}`} vehicle={vehicle}/>;
 }
 
-const a=StyleSheet.create({
+const makeAStyles=(colors:ThemeColors)=>StyleSheet.create({
  hero:{paddingTop:28,paddingBottom:22,borderBottomWidth:1,borderColor:colors.line},
  heroTop:{flexDirection:'row',alignItems:'center',gap:12,marginBottom:18},
  badges:{flexDirection:'row',flexWrap:'wrap',gap:8,marginTop:18},
  badge:{fontSize:11,color:colors.ink,backgroundColor:colors.soft,paddingHorizontal:10,paddingVertical:7,borderRadius:3},
  filters:{flexDirection:'row',flexWrap:'wrap',gap:8,marginTop:14,marginBottom:16},
- filter:{minHeight:44,paddingHorizontal:13,justifyContent:'center',borderWidth:1,borderColor:colors.line,borderRadius:9},
- filterSelected:{backgroundColor:colors.ink,borderColor:colors.ink},
- filterText:{fontSize:12,color:colors.ink},
+ filter:{flexBasis:100,flexGrow:1,minWidth:0,minHeight:44,paddingVertical:10,paddingHorizontal:13,alignItems:'center',justifyContent:'center',borderWidth:1,borderColor:colors.line,borderRadius:9},
+ filterSelected:{backgroundColor:colors.primary,borderColor:colors.primary},
+ filterText:{fontSize:12,lineHeight:18,textAlign:'center',includeFontPadding:false,color:colors.ink},
  cards:{flexDirection:'row',flexWrap:'wrap',justifyContent:'space-between',gap:16,marginTop:16},card:{width:'100%',borderWidth:1,borderColor:colors.line,backgroundColor:colors.surface,borderRadius:12,padding:20,gap:16},
  icon:{width:44,height:44,alignItems:'center',justifyContent:'center',backgroundColor:colors.soft,borderRadius:11},
  check:{backgroundColor:colors.paper,padding:13,gap:6,borderLeftWidth:2,borderColor:colors.line},

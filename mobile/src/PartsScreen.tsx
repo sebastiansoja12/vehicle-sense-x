@@ -5,8 +5,8 @@ import { useApp } from './AppProvider';
 import { buildPartsQuery, searchAutomotive } from './automotive-client';
 import type { ServiceResults } from './automotive-client';
 import { ServiceConnection, ServiceConsent, ServiceSetupNote, useAutomotive, useServiceTask } from './AutomotiveProvider';
-import { Button, Empty, Note, Page, Section, Title } from './ui';
-import { styles as s } from './theme';
+import { BackButton, Button, Empty, Note, Page, Section, Title } from './ui';
+import {useTheme} from './theme';
 const amount = (minor: number, currency: string) => new Intl.NumberFormat('pl-PL', { style: 'currency', currency }).format(minor / 100);
 
 export function PartsScreen() {
@@ -14,7 +14,7 @@ export function PartsScreen() {
   const car = data.vehicles.find(v => v.id === data.activeVehicleId);
   return <PartsSearch key={JSON.stringify([session, car?.id, car?.make, car?.model, car?.year, car?.engine])} />;
 }
-function PartsSearch() {
+function PartsSearch() {const {styles:s,colors}=useTheme();
   const app = useApp(), { config, ready } = useAutomotive(), task = useServiceTask();
   const car = app.data.vehicles.find(v => v.id === app.data.activeVehicleId);
   const [part, setPart] = useState(''), [includeCar, setIncludeCar] = useState(true), [consent, setConsent] = useState(false);
@@ -28,9 +28,9 @@ function PartsSearch() {
     if (value) setResult(value);
   }
   async function open(url: string) { try { await Linking.openURL(url); } catch { task.setError('Nie udało się otworzyć oferty w sklepie.'); } }
-  return <Page><Button label="Wróć" secondary onPress={() => router.back()} /><View style={{ height: 18 }} /><Title title="Części i ceny" subtitle="Rzeczywiste oferty eBay · rynek polski" />
+  return <Page><BackButton label="Wróć" onPress={() => router.back()} /><View style={{ height: 18 }} /><Title title="Części i ceny" subtitle="Rzeczywiste oferty eBay · rynek polski" />
     <Section title="Jakiej części szukasz?">
-      <View style={[s.field, { marginTop: 16 }]}><Text style={s.label}>Nazwa części lub numer OEM producenta</Text><TextInput accessibilityLabel="Część lub numer OEM" style={s.input} value={part} editable={!task.busy} onChangeText={value => { setPart(value); setResult(null); }} maxLength={160} placeholder="np. filtr oleju lub 90915-YZZJ1" /></View>
+      <View style={[s.field, { marginTop: 16 }]}><Text style={s.label}>Nazwa części lub numer OEM producenta</Text><TextInput placeholderTextColor={colors.muted} accessibilityLabel="Część lub numer OEM" style={s.input} value={part} editable={!task.busy} onChangeText={value => { setPart(value); setResult(null); }} maxLength={160} placeholder="np. filtr oleju lub 90915-YZZJ1" /></View>
       {car ? <><Text style={s.muted}>Wybrane auto: {car.make} {car.model} · {car.year} · {car.engine}</Text><View style={[s.row, { marginVertical: 16 }]}><Switch accessibilityLabel="Dodaj markę, model, rok i silnik do wyszukiwania części" value={includeCar} disabled={task.busy} onValueChange={value => { setIncludeCar(value); setResult(null); setConsent(false); }} /><Text style={[s.muted, { flex: 1 }]}>Uwzględnij opis mojego auta w wyszukiwaniu</Text></View></> : <Note>Możesz wyszukiwać po nazwie lub numerze OEM bez dodawania samochodu. Auto dodasz w garażu.</Note>}
       <Text selectable style={s.fine}>{preview ? `Zapytanie do eBay: ${preview}` : queryError}</Text>
       <ServiceConsent value={consent} onChange={value => { cancel(); setConsent(value); }}>Zgadzam się wysłać widoczne zapytanie do prywatnego serwera i eBay. Gdy włączę opis auta, zawiera markę, model, rocznik i silnik. Bez VIN, tablic, przebiegu i historii.</ServiceConsent>

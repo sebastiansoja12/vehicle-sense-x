@@ -11,9 +11,9 @@ import {requestReminderPermission} from './notifications';
 import {publishHomeWidgets} from './home-widgets';
 import {Confirm} from './RecordActions';
 import {BackButton,Button,Empty,Note,Page,Section,Title,Stat} from './ui';
-import {styles as s} from './theme';
+import {useTheme} from './theme';
 
-export function NotificationsScreen(){
+export function NotificationsScreen(){const {styles:s}=useTheme();
  const app=useApp(),recorder=useRecorder(),signals=useSignals();
  const [onlyUnread,setOnlyUnread]=useState(true),[limit,setLimit]=useState(30),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(''),[reset,setReset]=useState(false),operation=useRef(false);
  const disabled=busy||app.busy||signals.busy||!signals.ready,locked=disabled||signals.corrupt;

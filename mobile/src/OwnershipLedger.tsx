@@ -7,9 +7,9 @@ import {ownershipLedgerCsv,ownershipLedgerHtml} from './ownership-ledger-report'
 import {shareTextFile,shareReport} from './file-export';
 import {RecordActions} from './RecordActions';
 import {Button,Empty,Section,Stat,number,money,displayDate} from './ui';
-import {styles as s,colors} from './theme';
+import {useTheme} from './theme';
 
-export function OwnershipLedger({data,vehicleId,month,today,busy,onAddExpense}:{data:AppData;vehicleId:string;month:string;today:string;busy:boolean;onAddExpense:()=>void}){
+export function OwnershipLedger({data,vehicleId,month,today,busy,onAddExpense}:{data:AppData;vehicleId:string;month:string;today:string;busy:boolean;onAddExpense:()=>void}){const {styles:s,colors}=useTheme();
  const scope=vehicleId+':'+month;
  const [selection,setSelection]=useState({scope,category:'all' as CostFilter,limit:30,expanded:null as string|null});
  const {category,limit,expanded}=selection.scope===scope?selection:{category:'all' as CostFilter,limit:30,expanded:null};

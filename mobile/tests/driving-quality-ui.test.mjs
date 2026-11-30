@@ -6,7 +6,7 @@ import ts from '../node_modules/typescript/lib/typescript.js';
 import * as quality from '../src/driving-quality.ts';
 const trip=(patch={})=>({id:'t',vehicleId:'v1',startedAt:0,endedAt:5000,label:'Trasa',source:'gps',points:[],manualDistanceM:null,manualDurationS:null,fuelCostCents:null,...patch});
 function render(trips){
- const jsx=(type,props)=>({type,props:props??{}}),modules={react:{useMemo:fn=>fn()},'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:'Fragment'},'react-native':{View:'View',Text:'Text'},'./driving-quality':quality,'./ui':{Section:'Section',Stat:'Stat',Empty:'Empty',number:(n,d)=>n.toFixed(d??0)},'./theme':{styles:{}}};
+ const jsx=(type,props)=>({type,props:props??{}}),modules={react:{useMemo:fn=>fn()},'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:'Fragment'},'react-native':{View:'View',Text:'Text'},'./driving-quality':quality,'./ui':{Section:'Section',Stat:'Stat',Empty:'Empty',number:(n,d)=>n.toFixed(d??0)},'./theme':{useTheme:()=>({styles:{},colors:{}})}};
  const compiled=ts.transpileModule(readFileSync(new URL('../src/DrivingQuality.tsx',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText,module={exports:{}};
  vm.runInNewContext(compiled,{Error,module,exports:module.exports,require:name=>{assert.ok(name in modules,name);return modules[name];}});
  const nodes=[];function visit(n){if(Array.isArray(n))n.forEach(visit);else if(n&&typeof n==='object'){nodes.push(n);visit(n.props?.children);}}visit(module.exports.DrivingQuality({trips,vehicleId:'v1'}));return nodes;

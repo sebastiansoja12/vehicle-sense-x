@@ -7,8 +7,8 @@ import {pickCarPhoto} from './photo-picker';
 import {pickAttachmentFile,shareAssetFile} from './file-export';
 import {Section,Button} from './ui';
 import {Confirm} from './RecordActions';
-import {styles as s} from './theme';
-export function MediaList({kind,id,assets}:{kind:'vehicle'|'service';id:string;assets:Asset[]}){const app=useApp();const[busy,setBusy]=useState(false),[error,setError]=useState(''),[pending,setPending]=useState<Asset|null>(null),[deleting,setDeleting]=useState<Asset|null>(null);const working=useRef(false),epoch=useRef(0);const invalidate=useCallback(()=>{epoch.current++;working.current=false;},[]);useEffect(()=>()=>invalidate(),[invalidate]);
+import {useTheme} from './theme';
+export function MediaList({kind,id,assets}:{kind:'vehicle'|'service';id:string;assets:Asset[]}){const {styles:s}=useTheme();const app=useApp();const[busy,setBusy]=useState(false),[error,setError]=useState(''),[pending,setPending]=useState<Asset|null>(null),[deleting,setDeleting]=useState<Asset|null>(null);const working=useRef(false),epoch=useRef(0);const invalidate=useCallback(()=>{epoch.current++;working.current=false;},[]);useEffect(()=>()=>invalidate(),[invalidate]);
  async function perform(action:(isCurrent:()=>boolean)=>Promise<void>){if(working.current)return;working.current=true;const token=++epoch.current;const isCurrent=()=>epoch.current===token;setBusy(true);setError('');try{await action(isCurrent);}catch(e){if(isCurrent())setError(e instanceof Error?e.message:'Nie udało się zapisać pliku.');}finally{if(isCurrent()){working.current=false;setBusy(false);}}}
  async function save(asset:Asset){await app.commit(state=>kind==='vehicle'?addVehiclePhoto(state,id,asset):addServiceAttachment(state,id,asset));setPending(null);}
  async function pick(photo=false){await perform(async isCurrent=>{const asset=kind==='vehicle'||photo?await pickCarPhoto():await pickAttachmentFile();if(!isCurrent())return;if(asset&&photo&&kind==='service')asset.name='Zdjęcie-serwisowe-'+asset.date+'.jpg';if(asset){setPending(asset);await save(asset);}});}

@@ -2,9 +2,9 @@ import { Text, View } from 'react-native';
 import type { DiagnosticSnapshot } from './types';
 import { decodeReadiness, monitorLabels } from './readiness';
 import { Note, number } from '../ui';
-import { styles as s } from '../theme';
+import {useTheme} from '../theme';
 
-export function ReadinessDetails({ value }: { value: DiagnosticSnapshot }) {
+export function ReadinessDetails({ value }: { value: DiagnosticSnapshot }) {const {styles:s}=useTheme();
   if (!value.readiness) return <Text style={[s.fine, { marginTop: 12 }]}>Gotowość emisji: brak danych w tym raporcie. Starsze raporty mogą nie zawierać tego odczytu; wymagane jest wsparcie PID 01 przez ECU i nowy pełny skan.</Text>;
   const result = decodeReadiness(value.readiness);
   return <View style={{ gap: 10, marginTop: 16 }}>

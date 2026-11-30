@@ -8,9 +8,9 @@ import {tripJournalCsv,tripJournalHtml} from './trip-journal-report';
 import {localDay} from './domain';
 import {shareTextFile,shareReport} from './file-export';
 import {Section,Empty,Stat,Button,number,money} from './ui';
-import {styles as s,colors} from './theme';
+import {useTheme} from './theme';
 
-export function TripJournal({trips,vehicleId,vehicleName,renderDetails}:{trips:TripRecord[];vehicleId:string;vehicleName:string;renderDetails:(trip:TripRecord)=>ReactNode}){
+export function TripJournal({trips,vehicleId,vehicleName,renderDetails}:{trips:TripRecord[];vehicleId:string;vehicleName:string;renderDetails:(trip:TripRecord)=>ReactNode}){const {styles:s,colors}=useTheme();
  const [month,setMonth]=useState(()=>localDay().slice(0,7)),[allHistory,setAllHistory]=useState(false);
  const [source,setSource]=useState<TripJournalFilter['source']>('all'),[query,setQuery]=useState('');
  const [limit,setLimit]=useState(30),[expanded,setExpanded]=useState<string|null>(null);
@@ -48,7 +48,7 @@ export function TripJournal({trips,vehicleId,vehicleName,renderDetails}:{trips:T
     <Button label="Bieżący miesiąc" secondary disabled={busy} onPress={()=>{setMonth(localDay().slice(0,7));reset();}}/>
    </View>}
    <View style={[s.row,{flexWrap:'wrap'}]}>{([['all','Wszystkie źródła'],['gps','Tylko GPS'],['manual','Wpisy ręczne']] as const).map(([value,label])=>choice(label,source===value,()=>{setSource(value);reset();}))}</View>
-   <TextInput accessibilityLabel="Szukaj trasy po nazwie" placeholder="Szukaj po nazwie trasy" style={s.input} value={query} editable={!busy} maxLength={200} onChangeText={value=>{setQuery(value);reset();}}/>
+   <TextInput placeholderTextColor={colors.muted} accessibilityLabel="Szukaj trasy po nazwie" placeholder="Szukaj po nazwie trasy" style={s.input} value={query} editable={!busy} maxLength={200} onChangeText={value=>{setQuery(value);reset();}}/>
   </View>
   {!selection.error&&<><View style={[s.stats,{marginTop:18}]}>
    <Stat label="Przejazdy w wyborze" value={number(totals.count)}/>

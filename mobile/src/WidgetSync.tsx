@@ -4,8 +4,8 @@ import {useApp} from './AppProvider';
 import {useSignals} from './SignalProvider';
 import {buildHomeWidgetPayload,emptyHomeWidgetPayload} from './user-signals';
 import {publishHomeWidgets} from './home-widgets';
-import {styles as s} from './theme';
-export function WidgetSync(){
+import {useTheme} from './theme';
+export function WidgetSync(){const {styles:s}=useTheme();
  const {data}=useApp(),{prefs,ready,corrupt}=useSignals(),[error,setError]=useState('');
  useEffect(()=>{
   if(!ready)return;let mounted=true;

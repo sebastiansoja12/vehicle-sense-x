@@ -4,9 +4,9 @@ import Svg, { Circle, Line, Polyline, Rect, Text as SvgText } from 'react-native
 import type { AppData } from './domain';
 import { fuelAnalytics } from './fuel-analytics';
 import { Button, Empty, Note, Section, Stat, displayDate, money, number } from './ui';
-import { colors, styles as s } from './theme';
+import {useTheme} from './theme';
 type Point = { id: string; label: string; value: number };
-function Chart({ points, unit, bars = false, selected, select }: { points: Point[]; unit: string; bars?: boolean; selected: number; select: (index: number) => void }) {
+function Chart({ points, unit, bars = false, selected, select }: { points: Point[]; unit: string; bars?: boolean; selected: number; select: (index: number) => void }) {const {colors,styles:s}=useTheme();
   if (!points.length) return null;
   const max = Math.max(1, ...points.map(p => p.value)) * 1.1, x = (i: number) => 44 + (points.length === 1 ? 139 : i / (points.length - 1) * 278), y = (v: number) => 164 - v / max * 140;
   const selectedPoint = points[selected], barWidth = Math.min(24, 220 / points.length);
@@ -23,7 +23,7 @@ function Chart({ points, unit, bars = false, selected, select }: { points: Point
     <View style={{ flexDirection: 'row', gap: 10 }}><View style={{ flex: 1 }}><Button label="Poprzedni punkt" secondary disabled={selected <= 0} onPress={() => select(selected - 1)} /></View><View style={{ flex: 1 }}><Button label="Następny punkt" secondary disabled={selected >= points.length - 1} onPress={() => select(selected + 1)} /></View></View>
   </View>;
 }
-export function FuelCharts({ data, vehicleId, today }: { data: AppData; vehicleId: string; today: string }) {
+export function FuelCharts({ data, vehicleId, today }: { data: AppData; vehicleId: string; today: string }) {const {colors,styles:s}=useTheme();
   const [range, setRange] = useState<6 | 12>(6), [periodId, setPeriodId] = useState(''), [monthId, setMonthId] = useState(''), [cost, setCost] = useState(false), [showPeriods, setShowPeriods] = useState(false);
   const all = fuelAnalytics(data, vehicleId, today), months = all.months.slice(-range), from = months[0].month;
   const periods = all.periods.filter(p => p.endDate.slice(0, 7) >= from), shown = periods.slice(-24);

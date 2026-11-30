@@ -3,9 +3,9 @@ import {View,Text} from 'react-native';
 import type {TripRecord} from './trips';
 import {buildDrivingQuality} from './driving-quality';
 import {Section,Stat,Empty,number} from './ui';
-import {styles as s} from './theme';
+import {useTheme} from './theme';
 
-export function DrivingQuality({trips,vehicleId}:{trips:TripRecord[];vehicleId:string}){
+export function DrivingQuality({trips,vehicleId}:{trips:TripRecord[];vehicleId:string}){const {styles:s}=useTheme();
  const result=useMemo(()=>{try{return {data:buildDrivingQuality(trips,vehicleId),error:''};}catch(e){return {data:null,error:e instanceof Error?e.message:String(e)};}},[trips,vehicleId]);
  const q=result.data;
  return <Section title="Jakość danych jazdy">

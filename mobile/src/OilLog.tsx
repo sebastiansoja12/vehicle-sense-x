@@ -11,8 +11,8 @@ import { MaintenanceField, MaintenanceModal } from './MaintenanceForms';
 import { OilTemperatureDetails } from './obd/OilTemperatureDetails';
 import { RecordActions } from './RecordActions';
 import { Button, Empty, Note, Section, displayDate, money, number } from './ui';
-import { colors, styles as s } from './theme';
-function OilForm({ vehicle, today, previous, close }: { vehicle: Vehicle; today: string; previous?: ServiceEntry; close: () => void }) {
+import {useTheme} from './theme';
+function OilForm({ vehicle, today, previous, close }: { vehicle: Vehicle; today: string; previous?: ServiceEntry; close: () => void }) {const {colors,styles:s}=useTheme();
   const app = useApp(), o = previous?.oilObservation;
   const [input, setInput] = useState(() => ({ vehicleId: vehicle.id, date: previous?.date ?? today, mileage: String(previous?.mileage ?? vehicle.mileage), level: o?.level ?? 'unknown' as OilObservation['level'], addedLiters: String((o?.addedMl ?? 0) / 1000), oilLifePercent: o?.oilLifePercent == null ? '' : String(o.oilLifePercent), cost: String((previous?.costCents ?? 0) / 100), note: previous?.note ?? '' }));
   const [error, setError] = useState(''), [saving, setSaving] = useState(false);
@@ -25,7 +25,7 @@ function OilForm({ vehicle, today, previous, close }: { vehicle: Vehicle; today:
     <Note>Zapis trafia do historii serwisu i kosztów. Dolewka nie jest wymianą oleju i nie resetuje harmonogramu ani wskaźnika w samochodzie. Aplikacja nie wyznacza ilości do dolania.</Note>
   </MaintenanceModal>;
 }
-export function OilLog({ vehicle, today }: { vehicle: Vehicle; today: string }) {
+export function OilLog({ vehicle, today }: { vehicle: Vehicle; today: string }) {const {colors,styles:s}=useTheme();
   const app = useApp(), [form, setForm] = useState<string | null>(null), [limit, setLimit] = useState(10);
   const own = app.data.service.filter(r => r.vehicleId === vehicle.id && r.oilObservation), history = own.filter(r => r.date <= today).sort((a, b) => b.date.localeCompare(a.date) || b.mileage - a.mileage || a.id.localeCompare(b.id));
   const latest = app.data.diagnostics.filter(r => r.vehicleId === vehicle.id && localDay(new Date(r.timestamp)) <= today).sort((a, b) => b.timestamp - a.timestamp)[0], selected = history.find(r => r.id === form);

@@ -6,7 +6,7 @@ import {parameterByPid,pidHex} from './parameters';
 import {Snapshot} from './SnapshotView';
 import {Button,Note,number} from '../ui';
 import {RecordActions} from '../RecordActions';
-import {styles as s} from '../theme';
+import {useTheme} from '../theme';
 import {identificationFields} from './identification';
 
 export type DiagnosticExport='json'|'csv'|'report';
@@ -14,7 +14,7 @@ export const dtcLabels={stored:'Zapisane',pending:'Oczekujące',permanent:'Trwa�
 export function DiagnosticExports({onExport,disabled,hasIdentification=false}:{onExport:(format:DiagnosticExport)=>void;disabled:boolean;hasIdentification?:boolean}) {
  return <View style={{gap:8,marginTop:12}}>{hasIdentification&&<Note>Eksport diagnostyczny obejmuje identyfikację ECU. Teksty producenta mogą identyfikować pojazd; sprawdź je przed udostępnieniem. Raport sprzedaży i automatyczny kontekst AI pomijają te dane.</Note>}<Button label="Zapisz kopię JSON" secondary disabled={disabled} onPress={()=>onExport('json')}/><Button label="Eksportuj pomiary i kody CSV" secondary disabled={disabled} onPress={()=>onExport('csv')}/><Button label="Eksportuj raport PDF / HTML" secondary disabled={disabled} onPress={()=>onExport('report')}/></View>;
 }
-export function DiagnosticHistory({records,target,disabled,onExport}:{records:DiagnosticSnapshot[];target:DiagnosticSnapshot|null;disabled:boolean;onExport:(scan:DiagnosticSnapshot,format:DiagnosticExport)=>void}) {
+export function DiagnosticHistory({records,target,disabled,onExport}:{records:DiagnosticSnapshot[];target:DiagnosticSnapshot|null;disabled:boolean;onExport:(scan:DiagnosticSnapshot,format:DiagnosticExport)=>void}) {const {styles:s,colors}=useTheme();
  const[query,setQuery]=useState(''),[page,setPage]=useState(0),[beforeId,setBeforeId]=useState<string|null>(null);
  const q=query.trim().toLocaleLowerCase('pl');
  const filtered=useMemo(()=>records.filter(r=>(r.adapterName+' '+(r.ecu?.responseId??'')+' '+r.codes.map(c=>c.code).join(' ')+' '+new Date(r.timestamp).toLocaleDateString('pl-PL')).toLocaleLowerCase('pl').includes(q)),[records,q]);
@@ -23,7 +23,7 @@ export function DiagnosticHistory({records,target,disabled,onExport}:{records:Di
  let comparison:ReturnType<typeof compareDiagnostics>|null=null,comparisonError='';
  if(before&&target){try{comparison=compareDiagnostics(before,target);}catch(error){comparisonError=error instanceof Error?error.message:'Nie można porównać raportów.';}}
  return <View style={{gap:14}}>
-  {records.length>0&&<><TextInput accessibilityLabel="Szukaj w historii diagnostycznej" placeholder="Kod DTC, adapter, ECU lub data" value={query} onChangeText={value=>{setQuery(value);setPage(0);}} maxLength={80} style={s.input}/><Text style={s.fine}>{filtered.length} odczytów · strona {shownPage+1}/{lastPage+1}</Text></>}
+  {records.length>0&&<><TextInput placeholderTextColor={colors.muted} accessibilityLabel="Szukaj w historii diagnostycznej" placeholder="Kod DTC, adapter, ECU lub data" value={query} onChangeText={value=>{setQuery(value);setPage(0);}} maxLength={80} style={s.input}/><Text style={s.fine}>{filtered.length} odczytów · strona {shownPage+1}/{lastPage+1}</Text></>}
   {comparisonError!==''&&<Note>{comparisonError}</Note>}
   {comparison&&before&&target&&<View style={{gap:12}}>
    <Text accessibilityRole="header" style={s.sectionTitle}>Porównanie odczytów</Text>

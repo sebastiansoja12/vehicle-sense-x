@@ -32,7 +32,7 @@ function harness({wifiOpen,wifiModule,bleModule,classicModule,pairedDevices,stor
   '../DiagnosticCockpit':{DiagnosticCockpit:'DiagnosticCockpit'},'../RecordActions':{Confirm:'Confirm'},'../vin':{applyVinObservation},
   '../ui':Object.fromEntries(['Page','Title','Section','Note','Button','Empty'].map(name=>[name,name])),
   './SnapshotView':{Snapshot:'Snapshot'},'./LiveDataPanel':{LiveDataPanel:'LiveDataPanel'},
-  '../theme':{styles:{}},'./backup':{hasDiagnosticBackup},
+  '../theme':{useTheme:()=>({styles:{},colors:{}})},'./backup':{hasDiagnosticBackup},
   '../key-value':{keyValue:{getItem:key=>Promise.resolve(storage?.[key]??null),setItem:async(key,value)=>{storedWrites.push({key,value});}}},
   '../file-export':{shareTextFile:async()=>{}},
   './DiagnosticHistory':{DiagnosticHistory:'DiagnosticHistory',DiagnosticExports:'DiagnosticExports'},

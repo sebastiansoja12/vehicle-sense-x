@@ -5,14 +5,14 @@ import * as Location from 'expo-location';
 import { searchAutomotive, navigationUrl, workshopCategories } from './automotive-client';
 import type { Place, ServiceResults, WorkshopCategory } from './automotive-client';
 import { ServiceConnection, ServiceConsent, ServiceSetupNote, useAutomotive, useServiceTask } from './AutomotiveProvider';
-import { Button, Empty, Note, Page, Section, Title, number } from './ui';
-import { styles as s } from './theme';
+import { BackButton, Button, Empty, Note, Page, Section, Title, number } from './ui';
+import {useTheme} from './theme';
 
 export function WorkshopsScreen() {
   const { session } = useAutomotive();
   return <WorkshopSearch key={session} />;
 }
-function WorkshopSearch() {
+function WorkshopSearch() {const {styles:s,colors}=useTheme();
   const { config, ready } = useAutomotive(), task = useServiceTask();
   const [city, setCity] = useState(''), [consent, setConsent] = useState(false), [places, setPlaces] = useState<Place[]>([]), [placeSearched, setPlaceSearched] = useState(false);
   const [origin, setOrigin] = useState<Place | null>(null), [radiusKm, setRadius] = useState(10), [category, setCategory] = useState<WorkshopCategory>('repair');
@@ -46,12 +46,12 @@ function WorkshopSearch() {
   }
   async function open(url: string) { try { await Linking.openURL(url); } catch { task.setError('Nie udało się otworzyć telefonu, strony lub nawigacji.'); } }
   return <Page>
-    <Button label="Wróć" secondary onPress={() => router.back()} /><View style={{ height: 18 }} />
+    <BackButton label="Wróć" onPress={() => router.back()} /><View style={{ height: 18 }} />
     <Title title="Warsztaty w okolicy" subtitle="Warsztat, wulkanizacja, przegląd i sklep z częściami" />
     <Section title="Gdzie szukamy?">
-      <View style={[s.field, { marginTop: 16 }]}><Text style={s.label}>Miejscowość lub adres w Polsce</Text><TextInput accessibilityLabel="Miejscowość lub adres warsztatu" style={s.input} value={city} editable={!task.busy} onChangeText={value => { setCity(value); setPlaces([]); setPlaceSearched(false); setOrigin(null); setResult(null); }} maxLength={120} placeholder="np. Poznań, Jeżyce" /></View>
+      <View style={[s.field, { marginTop: 16 }]}><Text style={s.label}>Miejscowość lub adres w Polsce</Text><TextInput placeholderTextColor={colors.muted} accessibilityLabel="Miejscowość lub adres warsztatu" style={s.input} value={city} editable={!task.busy} onChangeText={value => { setCity(value); setPlaces([]); setPlaceSearched(false); setOrigin(null); setResult(null); }} maxLength={120} placeholder="np. Poznań, Jeżyce" /></View>
       <Text style={s.label}>Rodzaj miejsca</Text><View style={{ gap: 8 }}>{(Object.keys(workshopCategories) as WorkshopCategory[]).map(key => <Button key={key} label={`${category === key ? '✓ ' : ''}${workshopCategories[key]}`} secondary={category !== key} disabled={task.busy} onPress={() => changeFilter(() => setCategory(key))} />)}</View>
-      <Text style={[s.label, { marginTop: 18 }]}>Promień wyszukiwania</Text><View style={s.row}>{[5, 10, 25].map(km => <View key={km} style={{ flex: 1 }}><Button label={`${km} km${radiusKm === km ? ' ✓' : ''}`} secondary={radiusKm !== km} disabled={task.busy} onPress={() => changeFilter(() => setRadius(km))} /></View>)}</View>
+      <Text style={[s.label, { marginTop: 18 }]}>Promień wyszukiwania</Text><View style={[s.row,{alignItems:'stretch'}]}>{[5, 10, 25].map(km => <View key={km} style={{ flex: 1 }}><Button style={{flexGrow:1,paddingHorizontal:8}} label={`${km} km${radiusKm === km ? ' ✓' : ''}`} secondary={radiusKm !== km} disabled={task.busy} onPress={() => changeFilter(() => setRadius(km))} /></View>)}</View>
       <ServiceConsent value={consent} onChange={value => { cancel(); setConsent(value); }}>Zgadzam się wysłać wpisany adres do serwera i Nominatim, a wybraną lokalizację/GPS oraz promień do serwera i Overpass (OpenStreetMap). VIN, tablice i historia auta nie są wysyłane. GPS pobieramy jednorazowo po naciśnięciu przycisku.</ServiceConsent>
       <View style={{ gap: 12 }}><Button label={task.busy ? 'Trwa wyszukiwanie…' : 'Szukaj miejscowości'} disabled={!ready || !consent || task.busy || city.trim().length < 2} onPress={() => void findCity()} /><Button label="Szukaj przy mojej lokalizacji GPS" secondary disabled={!ready || !consent || task.busy} onPress={() => void gps()} />{origin && <Button label="Szukaj ponownie w wybranym miejscu" secondary disabled={!ready || !consent || task.busy} onPress={() => void find(origin)} />}{task.busy && <Button label="Anuluj wyszukiwanie" secondary onPress={cancel} />}</View>
     </Section>

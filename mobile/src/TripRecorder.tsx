@@ -8,12 +8,12 @@ import {DraftStore} from './trip-draft';
 import {acquireRecordingLease} from './recording-lease';
 import {addTrip} from './features';
 import type {TripRecord,TripPoint} from './trips';
-import {styles as s} from './theme';
+import {useTheme} from './theme';
 import {Button} from './ui';
 const store=new DraftStore(AsyncStorage);
 type Recorder={corrupt:boolean;exportRaw:()=>Promise<string|null>;draft:TripRecord|null;running:boolean;busy:boolean;error:string;start:()=>Promise<void>;pause:()=>void;resume:()=>Promise<void>;save:()=>Promise<void>;discard:()=>Promise<void>};
 const Context=createContext<Recorder|null>(null);
-export function TripRecorderProvider({children}:PropsWithChildren){
+export function TripRecorderProvider({children}:PropsWithChildren){const {styles:s}=useTheme();
  const app=useApp(),appRef=useRef(app);useLayoutEffect(()=>{appRef.current=app;},[app]);
  const [draft,setDraft]=useState<TripRecord|null>(null),[running,setRunning]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[ready,setReady]=useState(false);
  const [corrupt,setCorrupt]=useState(false);

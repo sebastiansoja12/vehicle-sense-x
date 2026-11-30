@@ -2,8 +2,8 @@ import {View,Text} from 'react-native';
 import {identificationFields,identificationValues,identificationStatus} from './identification';
 import type {EcuIdentification} from './identification';
 import {pidHex} from './parameters';
-import {styles as s} from '../theme';
-export function IdentificationView({value}:{value:EcuIdentification}){
+import {useTheme} from '../theme';
+export function IdentificationView({value}:{value:EcuIdentification}){const {styles:s}=useTheme();
  return <View style={{gap:14}}>
   <Text accessibilityRole="header" style={s.sectionTitle}>Identyfikacja ECU · usługa 09</Text>
   <Text style={s.fine}>Mapa informacji pobrana {new Date(value.readAt).toLocaleString('pl-PL')}.</Text>
