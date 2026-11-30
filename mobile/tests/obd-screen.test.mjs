@@ -7,6 +7,10 @@ import {hasDiagnosticBackup} from '../src/obd/backup.ts';
 import * as adapterDiscovery from '../src/obd/adapter-discovery.ts';
 import {validateWifiProfile} from '../src/obd/wifi-core.ts';
 import {applyVinObservation} from '../src/vin.ts';
+import * as ecuModel from '../src/obd/ecu-explorer.ts';
+import {scanDiscoveredEcus} from '../src/obd/ecu-scan.ts';
+import {addDiagnostic} from '../src/features.ts';
+import {emptyData} from '../src/domain.ts';
 
 // Exercise the real screen's async handlers with native I/O replaced at its boundary.
 const compiled=ts.transpileModule(readFileSync(new URL('../src/obd/DiagnosticsScreen.tsx',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
@@ -16,12 +20,12 @@ const report={id:'previous',vehicleId:'car',timestamp:1000,source:'obd',adapterN
 function harness({wifiOpen,wifiModule,bleModule,classicModule,pairedDevices,storage,runEffects=false,scanStop=async()=>{},createLink,selectEcu=async()=>{},records=[],initialCockpit=false}={}) {
  const bleProfiles=[],classicAddresses=[],wifiCalls=[];let starts=0;
  const storedWrites=[];let effects=[],focused=true,focusCleanup;
- const slots=[];let cursor=0,layouts=[],tree,factoryCalls=0,commits=0;let data={activeVehicleId:'car',diagnostics:records,vehicles:[{id:'car',vin:''}]};const scanOptions=[];
+ const slots=[];let cursor=0,layouts=[],tree,factoryCalls=0,commits=0;let data={...emptyData(),activeVehicleId:'car',diagnostics:records,vehicles:[{id:'car',vin:''}]};const scanOptions=[];
  const state=initial=>{const index=cursor++;if(!(index in slots))slots[index]=typeof initial==='function'?initial():initial;return [slots[index],value=>{slots[index]=typeof value==='function'?value(slots[index]):value;}];};
  const ref=initial=>{const index=cursor++;return slots[index]??(slots[index]={current:initial});};
  const jsx=(type,props)=>({type,props:props??{}});
  const link={adapterName:'ELM',disconnect:async()=>{},onDisconnected:()=>()=>{}};
- const driver={selectEcu,readVin:async()=>({vehicleId:'car',source:'obd',vin:'WVWZZZ1JZXW000001',timestamp:1000,adapterName:'ELM',ecu:{protocol:6,responseId:'7E8'}}),readSnapshot:async(_vehicle,options)=>{scanOptions.push(options);return {...report,id:'new',ecu:{protocol:6,responseId:'7E9'}};}};
+ let selected='7E8';const driver={selectEcu:async id=>{await selectEcu(id);selected=id;},readVin:async()=>({vehicleId:'car',source:'obd',vin:'WVWZZZ1JZXW000001',timestamp:1000,adapterName:'ELM',ecu:{protocol:6,responseId:'7E8'}}),readSnapshot:async(_vehicle,options)=>{scanOptions.push(options);return {...report,id:'new-'+scanOptions.length,ecu:{protocol:6,responseId:selected}};}};
  const modules={
   react:{useState:state,useRef:ref,useMemo:fn=>fn(),useCallback:fn=>fn,useEffect:fn=>{if(runEffects){const index=cursor++;if(!slots[index]){slots[index]=true;effects.push(fn);}}},useLayoutEffect:fn=>layouts.push(fn)},
   'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:'Fragment'},
@@ -31,6 +35,7 @@ function harness({wifiOpen,wifiModule,bleModule,classicModule,pairedDevices,stor
   '../AppProvider':{useApp:()=>({data,recordingVehicleId:null,busy:false,commit:async change=>{data=change(data);commits++;}})},
   '../DiagnosticCockpit':{DiagnosticCockpit:'DiagnosticCockpit'},'../RecordActions':{Confirm:'Confirm'},'../vin':{applyVinObservation},
   '../ui':Object.fromEntries(['Page','Title','Section','Note','Button','Empty'].map(name=>[name,name])),
+  './ecu-explorer':ecuModel,'./ecu-scan':{scanDiscoveredEcus},'./EcuExplorer':{EcuExplorer:'EcuExplorer'},'../features':{addDiagnostic},
   './SnapshotView':{Snapshot:'Snapshot'},'./LiveDataPanel':{LiveDataPanel:'LiveDataPanel'},
   '../theme':{useTheme:()=>({styles:{},colors:{}})},'./backup':{hasDiagnosticBackup},
   '../key-value':{keyValue:{getItem:key=>Promise.resolve(storage?.[key]??null),setItem:async(key,value)=>{storedWrites.push({key,value});}}},
@@ -49,6 +54,8 @@ function harness({wifiOpen,wifiModule,bleModule,classicModule,pairedDevices,stor
   get cockpit(){return all().find(node=>node.type==='DiagnosticCockpit')?.props;},
   get vinConfirmation(){return all().find(node=>node.type==='Confirm')?.props;},
   get commits(){return commits;},
+  get inventory(){return all().find(node=>node.type==='EcuExplorer')?.props;},
+  get data(){return data;},
   blur(){focused=false;focusCleanup?.();all();},refocus(){focused=true;all();},async hydrate(){all();await flush();},get storedWrites(){return storedWrites;},
   get inputs(){return all().filter(n=>n.type==='TextInput').map(n=>n.props.accessibilityLabel);},
   get labels(){return all().filter(n=>n.type==='Button').map(n=>n.props.label);},
@@ -178,4 +185,37 @@ test('automatic Wi-Fi waits for the saved custom endpoint even after the user se
  await ui.hydrate();await ui.click('Wi-Fi');await ui.click('Połącz automatycznie przez Wi-Fi');assert.equal(ui.wifiCalls.length,0);
  hydration.resolve(JSON.stringify({host:'192.168.4.1',port:12345,adapterName:'Custom adapter'}));await flush();
  assert.equal(ui.wifiCalls[0].profile.host,'192.168.4.1');assert.equal(ui.wifiCalls[0].profile.port,12345);assert.equal(ui.starts,1);
+});
+
+
+test('the ECU explorer scans each discovered scope and saves completed results without replacing history',async()=>{
+ const ui=harness({records:[{...report,id:'saved'}]});await ui.connect();
+ assert.equal(ui.inventory.cards.length,2);ui.inventory.onScanAll();await flush();
+ assert.equal(ui.inventory.cards.filter(card=>card.origin==='session').length,2);
+ assert.ok(ui.scanOptions.every(options=>options.extended&&options.identification));
+ ui.inventory.onSaveAll();await flush();assert.equal(ui.commits,1);
+ assert.equal(ui.data.diagnostics.length,3);assert.ok(ui.data.diagnostics.some(record=>record.id==='saved'));
+ assert.deepEqual(ui.data.diagnostics.filter(record=>record.id.startsWith('new-')).map(record=>record.ecu.responseId),['7E8','7E9']);
+});
+
+test('opening an ECU explanation does not select it and its explicit read requests identification',async()=>{
+ const ui=harness();await ui.connect();assert.equal(ui.scanOptions.length,0);
+ ui.inventory.onRead('7E9');await flush();assert.equal(ui.scanOptions.length,1);assert.equal(ui.scanOptions[0].identification,true);
+ assert.equal(ui.inventory.cards.find(card=>card.ecu.responseId==='7E9').snapshot.ecu.responseId,'7E9');
+});
+
+test('cancelling a multi-ECU scan keeps completed results and rejects a late result from the next ECU',async()=>{
+ const pending=deferred();let selections=0;const ui=harness({selectEcu:()=>++selections===2?pending.promise:Promise.resolve()});await ui.connect();
+ ui.inventory.onScanAll();await flush();assert.equal(ui.inventory.cards.filter(card=>card.snapshot).length,1);
+ await ui.click('Przerwij odczyt i rozłącz adapter');pending.resolve();await flush();
+ assert.equal(ui.inventory.connected,false);assert.equal(ui.inventory.cards.length,1);assert.equal(ui.inventory.cards[0].ecu.responseId,'7E8');
+ ui.inventory.onSaveAll();await flush();assert.equal(ui.data.diagnostics.length,1);assert.equal(ui.data.diagnostics[0].ecu.responseId,'7E8');
+});
+
+test('reconnecting and failing a new link preserves every completed unsaved ECU report',async()=>{
+ let attempts=0;const link={adapterName:'ELM',disconnect:async()=>{},onDisconnected:()=>()=>{}};
+ const ui=harness({createLink:()=>++attempts===1?link:Promise.reject(new Error('Connection refused'))});await ui.connect();ui.inventory.onScanAll();await flush();
+ assert.equal(ui.inventory.unsavedCount,2);await ui.click('Rozłącz adapter');await ui.connect();
+ assert.equal(ui.inventory.cards.length,2);assert.equal(ui.inventory.unsavedCount,2);assert.equal(ui.inventory.connected,false);
+ ui.inventory.onSaveAll();await flush();assert.equal(ui.data.diagnostics.length,2);
 });

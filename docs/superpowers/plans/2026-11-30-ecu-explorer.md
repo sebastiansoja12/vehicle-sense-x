@@ -17,12 +17,12 @@ Istniejący sterownik ELM327 i raporty pozostają źródłem danych. Odczyt kole
 
 ## Zadanie 2 — ekran i animacje
 
-- [ ] Karty, rozwijane opisy, osobny raport, sekwencyjny skan i zapis ukończonych wyników w DiagnosticsScreen; diagram roli z kontrolą ruchu.
-- [ ] Testy interakcji i cyklu animacji; weryfikacja typów, lint i pełny zestaw testów.
+- [x] Karty, rozwijane opisy, osobny raport, sekwencyjny skan i zapis ukończonych wyników w DiagnosticsScreen; diagram roli z kontrolą ruchu.
+- [x] Testy interakcji i cyklu animacji; weryfikacja typów, lint i pełny zestaw testów.
 
 ## Zadanie 3 — dostarczenie
 
-- [ ] Dokumentacja PL/EN/DE i wyniki weryfikacji, niezależny przegląd, commit oraz push wyłącznie main.
+- [x] Dokumentacja PL/EN/DE i wyniki weryfikacji, niezależny przegląd, commit oraz push wyłącznie main.
 
 ## Punkty przeglądu
 

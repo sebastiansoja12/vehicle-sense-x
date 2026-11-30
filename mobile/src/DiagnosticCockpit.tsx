@@ -39,13 +39,13 @@ function Action({label,onPress,disabled=false}:{label:string;onPress:()=>void;di
 
 type CockpitProps={
  vehicle:Vehicle;saved:DiagnosticSnapshot[];session?:DiagnosticSnapshot|null;live?:LiveParameters|null;connected?:boolean;streaming?:boolean;busy?:boolean;error?:string;message?:string;
- onClose:()=>void;onRefresh?:()=>void;onStreaming?:(enabled:boolean)=>void;
+ onEcus?:()=>void;onClose:()=>void;onRefresh?:()=>void;onStreaming?:(enabled:boolean)=>void;
  onCancel?:()=>void;liveInterval?:number;onReadVin?:()=>void;canReadVin?:boolean;onExtended?:()=>void;
  samples?:LiveParameters[];livePids?:number[];onLivePids?:(pids:number[])=>void;onSave?:()=>void;savedInHistory?:boolean;saving?:boolean;
  adapter?:{label:string;ecus:CanEcu[];selectedEcu:string|null;onConnect:()=>void;onDisconnect:()=>void;onConfigure:()=>void;onSelectEcu:(responseId:string)=>void};
 };
 export function DiagnosticCockpit(props:CockpitProps){return <CockpitView key={vehicleImageIdentity(props.vehicle)} {...props}/>;}
-function CockpitView({vehicle,saved,session=null,live=null,connected=false,streaming=false,busy=false,error='',message='',onClose,onRefresh,onStreaming,samples,onSave,savedInHistory=false,saving=false,adapter,onCancel,liveInterval=5,onReadVin,canReadVin=false,onExtended,livePids=[],onLivePids}:CockpitProps){
+function CockpitView({vehicle,saved,session=null,live=null,connected=false,streaming=false,busy=false,error='',message='',onClose,onEcus,onRefresh,onStreaming,samples,onSave,savedInHistory=false,saving=false,adapter,onCancel,liveInterval=5,onReadVin,canReadVin=false,onExtended,livePids=[],onLivePids}:CockpitProps){
  const {width}=useWindowDimensions();const reduced=useReducedMotion();const focused=useIsFocused();const[foreground,setForeground]=useState(AppState.currentState!=='background'&&AppState.currentState!=='inactive');const[selected,setSelected]=useState<VehicleSystem>('rpm');const[now,setNow]=useState(()=>Date.now());
  useEffect(()=>{const subscription=AppState.addEventListener('change',state=>setForeground(state==='active'));return()=>subscription.remove();},[]);
  useFocusEffect(useCallback(()=>{setNow(Date.now());if(!connected)return;const timer=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(timer);},[connected]));
@@ -62,7 +62,7 @@ function CockpitView({vehicle,saved,session=null,live=null,connected=false,strea
   {message!==''&&<Text accessibilityLiveRegion="polite" style={c.fine}>{message}</Text>}
   {adapter&&<View style={c.connection}>
    <Text style={c.label}>{adapter.label}</Text>
-   <View style={c.controls}>{connected?<Action label="Rozłącz adapter" disabled={busy} onPress={adapter.onDisconnect}/>:<Action label={busy?'Łączenie…':'Połącz adapter'} disabled={busy} onPress={adapter.onConnect}/>}<Action label="Konfiguracja adaptera" disabled={busy} onPress={adapter.onConfigure}/></View>
+   <View style={c.controls}>{connected?<Action label="Rozłącz adapter" disabled={busy} onPress={adapter.onDisconnect}/>:<Action label={busy?'Łączenie…':'Połącz adapter'} disabled={busy} onPress={adapter.onConnect}/>}{onEcus&&<Action label="Sterowniki ECU i ich działanie" disabled={busy} onPress={onEcus}/>}<Action label="Konfiguracja adaptera" disabled={busy} onPress={adapter.onConfigure}/></View>
    {connected&&adapter.ecus.length>1&&<><Text style={c.fine}>Wybierz sterownik, który odpowiedział. Każdy jest osobnym źródłem odczytu.</Text><View style={c.controls}>{adapter.ecus.map(ecu=><Action key={ecu.responseId} label={`CAN ${ecu.responseId}${adapter.selectedEcu===ecu.responseId?' · wybrany':''}`} disabled={busy||adapter.selectedEcu===ecu.responseId} onPress={()=>adapter.onSelectEcu(ecu.responseId)}/>)}</View></>}
   </View>}
   <View style={[c.main,width>=900&&{flexDirection:'row'}]}>

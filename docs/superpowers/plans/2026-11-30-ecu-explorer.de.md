@@ -17,12 +17,12 @@ Der bestehende ELM327-Treiber und seine Berichte bleiben die Datenquelle. Erkann
 
 ## Aufgabe 2 — Bildschirm und Animation
 
-- [ ] Karten, aufklappbare Erklärungen, zugeordneter Bericht, sequenzieller Scan und Speichern abgeschlossener Ergebnisse in DiagnosticsScreen; Rollendiagramm mit Bewegungssteuerung.
-- [ ] Interaktions- und Animationslebenszyklustests; Typprüfung, Lint und vollständige Testsuite.
+- [x] Karten, aufklappbare Erklärungen, zugeordneter Bericht, sequenzieller Scan und Speichern abgeschlossener Ergebnisse in DiagnosticsScreen; Rollendiagramm mit Bewegungssteuerung.
+- [x] Interaktions- und Animationslebenszyklustests; Typprüfung, Lint und vollständige Testsuite.
 
 ## Aufgabe 3 — Bereitstellung
 
-- [ ] Dokumentation und Prüfnachweise auf PL/EN/DE, unabhängige Prüfung, Commit und Push ausschließlich auf main.
+- [x] Dokumentation und Prüfnachweise auf PL/EN/DE, unabhängige Prüfung, Commit und Push ausschließlich auf main.
 
 ## Prüfschwerpunkte
 

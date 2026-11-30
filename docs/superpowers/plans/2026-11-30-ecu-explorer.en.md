@@ -17,12 +17,12 @@ The existing ELM327 driver and reports remain the data source. Scanning discover
 
 ## Task 2 — screen and animation
 
-- [ ] Cards, expandable explanations, scoped report, sequential scanning and saving completed results in DiagnosticsScreen; role diagram with motion controls.
-- [ ] Interaction and animation lifecycle tests; typecheck, lint and the full test suite.
+- [x] Cards, expandable explanations, scoped report, sequential scanning and saving completed results in DiagnosticsScreen; role diagram with motion controls.
+- [x] Interaction and animation lifecycle tests; typecheck, lint and the full test suite.
 
 ## Task 3 — delivery
 
-- [ ] PL/EN/DE documentation and verification evidence, independent review, commit and push exclusively to main.
+- [x] PL/EN/DE documentation and verification evidence, independent review, commit and push exclusively to main.
 
 ## Review focus
 
