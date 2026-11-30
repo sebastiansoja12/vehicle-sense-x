@@ -147,3 +147,5 @@ CarPlay/Android Auto can work with a compatible radio without an OBD2 adapter â€
 [Driving data quality](DRIVING-QUALITY.en.md): valid GPS and measured-speed time coverage, valid-segment average speed and context for acceleration and braking counts. Available in source after 0.6.1/build 9.
 
 [Combined ownership costs](OWNERSHIP-LEDGER.en.md): fuel, service and expense categories, original-record editing and full monthly selection CSV/PDF/HTML export. Available in source after 0.6.1/build 9.
+
+[Notifications and widgets](NOTIFICATIONS-WIDGETS.en.md): local center with acknowledgements, dated maintenance alerts and last-diagnostic/service widgets. Widgets require a new binary after 0.6.1/build 9.

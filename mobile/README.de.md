@@ -147,3 +147,5 @@ CarPlay/Android Auto können mit kompatiblem Radio ohne OBD2-Adapter funktionier
 [Fahrdatenqualität](DRIVING-QUALITY.de.md): Zeitabdeckung mit gültigem GPS und gemessenen Geschwindigkeiten, Durchschnitt gültiger Abschnitte sowie Kontext für Beschleunigungs- und Bremszahlen. Im Quellcode nach 0.6.1/Build 9 verfügbar.
 
 [Gemeinsame Fahrzeugkosten](OWNERSHIP-LEDGER.de.md): Kraftstoff-, Service- und Ausgabenkategorien, Bearbeitung der Originaleinträge und CSV/PDF/HTML-Export der gesamten Monatsauswahl. Im Quellcode nach 0.6.1/Build 9 verfügbar.
+
+[Benachrichtigungen und Widgets](NOTIFICATIONS-WIDGETS.de.md): lokales Zentrum mit Bestätigungen, datierte Servicealarme und Widgets für letzte Diagnose und Service. Widgets benötigen eine neue Binärdatei nach 0.6.1/Build 9.

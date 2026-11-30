@@ -43,3 +43,5 @@ jobs:
       - name: Export native Hermes bundles
         working-directory: mobile
         run: npm run export:native -- --output-dir "$RUNNER_TEMP/vehiclesensex-native"
+      - name: Compile and render native widget layouts
+        run: node scripts/check-widget-runtime.mjs

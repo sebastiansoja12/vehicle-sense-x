@@ -7,7 +7,7 @@ registerHooks({resolve(specifier,context,next){
  if(context.parentURL?.endsWith('/notifications.native.ts')&&['react-native','expo-notifications'].includes(specifier))return {url:fixture,shortCircuit:true};
  return next(specifier,context);
 }});
-const {reconcileReminders}=await import('../src/notifications.native.ts');
+const {reconcileReminders,requestReminderPermission}=await import('../src/notifications.native.ts');
 const reminder={id:'oil',vehicleId:'car',title:'Wymiana oleju',dueDate:'2030-06-12',dueMileage:null,completed:false,notificationId:'vsx-reminder-oil'};
 const dueAt=new Date('2030-06-12T09:00:00').getTime();
 const scheduled={identifier:'vsx-reminder-oil',content:{title:'VehicleSenseX · termin serwisu',body:'Wymiana oleju',data:{dueAt}},trigger:{type:'date',date:new Date(dueAt),channelId:'maintenance'}};
@@ -46,3 +46,12 @@ test('permission denial still removes stale schedules before refusing a replacem
 test('reminders without a future date never create an OS notification',async()=>{
  reset();await reconcileReminders([{...reminder,dueDate:null},{...reminder,id:'past',dueDate:'2020-01-01'}]);assert.equal(state.created.length,0);
 });
+
+test('date permission rejects a deadline already passed before asking and rechecks after a slow permission prompt',async t=>{
+ reset();let current=new Date('2030-06-12T08:59:00').getTime();t.mock.method(Date,'now',()=>current);
+ await requestReminderPermission('2030-06-12');
+ current=new Date('2030-06-12T09:00:00').getTime();await assert.rejects(requestReminderPermission('2030-06-12'),/9:00/);
+ current=new Date('2030-06-12T08:59:00').getTime();state.permissionHook=()=>{current=new Date('2030-06-12T09:01:00').getTime();};
+ await assert.rejects(requestReminderPermission('2030-06-12'),/9:00/);state.permissionHook=null;
+});
+test('invalid calendar dates cannot enable a date reminder',async()=>{reset();await assert.rejects(requestReminderPermission('2030-02-30'));});

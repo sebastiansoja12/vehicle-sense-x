@@ -9,7 +9,7 @@ export const navigationItems=[
  {label:'Warsztaty',href:'/workshops',icon:'build-outline',group:'tools',routes:['/workshops']},
  {label:'Części',href:'/parts',icon:'layers-outline',group:'tools',routes:['/parts']},
  {label:'Asystent',href:'/assistant',icon:'chatbubble-ellipses-outline',group:'tools',routes:['/assistant']},
- {label:'Ustawienia',href:'/settings',icon:'settings-outline',group:'settings',routes:['/settings','/privacy']},
+ {label:'Ustawienia',href:'/settings',icon:'settings-outline',group:'settings',routes:['/settings','/privacy','/notifications']},
 ] as const;
 export const isWideWeb=(width:number,platform:string)=>platform==='web'&&width>=1100;
 export function activeNavigation(path:string){return navigationItems.find(item=>item.routes.some(route=>path===route||route!=='/'&&path.startsWith(route+'/')))?.href??null;}

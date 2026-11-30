@@ -100,6 +100,57 @@
         {
           "enabled": false
         }
+      ],
+      [
+        "expo-widgets",
+        {
+          "bundleIdentifier": "com.vehiclesensex.app.widgets",
+          "groupIdentifier": "group.com.vehiclesensex.app",
+          "enableAndroid": true,
+          "enablePushNotifications": false,
+          "widgets": [
+            {
+              "name": "VehicleSenseXDiagnostic",
+              "displayName": "Ostatni odczyt auta",
+              "description": "Zapis diagnostyczny z datą i zakresem ECU.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "./src/widgets/DiagnosticWidget.ios.tsx"
+              },
+              "android": {
+                "minWidth": 180,
+                "minHeight": 160,
+                "targetCellWidth": 4,
+                "targetCellHeight": 3,
+                "resizeMode": "both",
+                "initialLayout": "./src/widgets/DiagnosticWidget.android.tsx"
+              }
+            },
+            {
+              "name": "VehicleSenseXService",
+              "displayName": "Termin serwisu",
+              "description": "Najbliższy zapisany termin obsługi samochodu.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "./src/widgets/ServiceWidget.ios.tsx"
+              },
+              "android": {
+                "minWidth": 180,
+                "minHeight": 160,
+                "targetCellWidth": 4,
+                "targetCellHeight": 3,
+                "resizeMode": "both",
+                "initialLayout": "./src/widgets/ServiceWidget.android.tsx"
+              }
+            }
+          ]
+        }
       ]
     ],
     "experiments": {
