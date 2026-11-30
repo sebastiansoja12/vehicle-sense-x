@@ -12,12 +12,12 @@ No application identifier or Android signing-key change. Preserve other uncommit
 
 ## Task 1
 
-- [ ] Version 0.7.0, Android10 and iOS10; verify three version files, documentation and commit scope. Commit and push main; clean snapshot and EAS archive check.
+- [x] Version 0.7.0, Android10 and iOS10; verify three version files, documentation and commit scope. Commit and push main; clean snapshot and EAS archive check.
 
 ## Task 2
 
-- [ ] APK preview, AAB production and iOS native-check simulator; existing Android key and frozen signing credentials. Follow jobs to completion without store publication.
+- [x] APK preview, AAB production and iOS native-check simulator; existing Android key and frozen signing credentials. Follow jobs to completion without store publication.
 
 ## Task 3
 
-- [ ] Download artifacts, verify versions, identifiers, Android signature, native libraries, widget receivers and WidgetKit extension with App Group. Record SHA-256, results and limits in PL/EN/DE; commit and push main.
+- [x] Download artifacts, verify versions, identifiers, Android signature, native libraries, widget receivers and WidgetKit extension with App Group. Record SHA-256, results and limits in PL/EN/DE; commit and push main.

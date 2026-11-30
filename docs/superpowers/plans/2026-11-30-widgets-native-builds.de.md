@@ -12,12 +12,12 @@ Keine Änderung der App-Kennung oder des Android-Signaturschlüssels. Andere nic
 
 ## Task 1
 
-- [ ] Version 0.7.0, Android10 und iOS10; drei Versionsdateien, Dokumentation und Commitumfang prüfen. Commit und Push main; sauberer Snapshot und EAS-Archivprüfung.
+- [x] Version 0.7.0, Android10 und iOS10; drei Versionsdateien, Dokumentation und Commitumfang prüfen. Commit und Push main; sauberer Snapshot und EAS-Archivprüfung.
 
 ## Task 2
 
-- [ ] APK preview, AAB production und iOS native-check simulator; vorhandener Android-Schlüssel und eingefrorene Signaturdaten. Aufgaben bis zum Abschluss verfolgen, ohne Storeveröffentlichung.
+- [x] APK preview, AAB production und iOS native-check simulator; vorhandener Android-Schlüssel und eingefrorene Signaturdaten. Aufgaben bis zum Abschluss verfolgen, ohne Storeveröffentlichung.
 
 ## Task 3
 
-- [ ] Artefakte herunterladen, Versionen, Kennungen, Android-Signatur, native Bibliotheken, Widget-Empfänger und WidgetKit-Erweiterung mit App Group prüfen. SHA-256, Ergebnisse und Grenzen in PL/EN/DE dokumentieren; Commit und Push main.
+- [x] Artefakte herunterladen, Versionen, Kennungen, Android-Signatur, native Bibliotheken, Widget-Empfänger und WidgetKit-Erweiterung mit App Group prüfen. SHA-256, Ergebnisse und Grenzen in PL/EN/DE dokumentieren; Commit und Push main.

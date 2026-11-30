@@ -1,0 +1,95 @@
+{
+  "id": "b1503b4e-609c-49fb-adeb-060c299f28c9",
+  "status": "FINISHED",
+  "completedAt": "2026-11-30T06:53:25.838Z",
+  "gitCommitHash": "59b916fa3ceb78ffc9f246436796c92d357169ee",
+  "platform": "IOS",
+  "buildProfile": "native-check",
+  "appVersion": "0.7.0",
+  "appBuildVersion": "10",
+  "artifact": "VehicleSenseX-0.7.0-ios-simulator.tar.gz",
+  "bytes": 37032397,
+  "sha256": "6c1f8fe28e632b482c32004cdf8c8d8abbaf5e73f0b85200965e4d6960460b3e",
+  "runtimeTestedOnDevice": false,
+  "version": "0.7.0",
+  "buildNumber": "10",
+  "bundleIdentifier": "com.vehiclesensex.app",
+  "minimumOS": "16.4",
+  "sdk": "iphonesimulator27.1",
+  "usageDescriptionKeys": [
+    "NSBluetoothAlwaysUsageDescription",
+    "NSLocalNetworkUsageDescription",
+    "NSLocationWhenInUseUsageDescription",
+    "NSPhotoLibraryUsageDescription"
+  ],
+  "backgroundModes": [],
+  "signature": "ad-hoc simulator; no Apple team",
+  "storeIpa": false,
+  "carPlay": {
+    "enabled": false,
+    "sceneRegistered": false,
+    "entitlementPresent": false
+  },
+  "architectures": [
+    "x86_64",
+    "arm64"
+  ],
+  "nativeClassesVerified": [
+    "BlePlx",
+    "TcpSockets",
+    "TcpSocketClient",
+    "ExpoSpeech",
+    "VehicleRadio",
+    "VehicleCarPlayStore",
+    "ExpoWidgets"
+  ],
+  "javascript": {
+    "bytes": 4798016,
+    "hermes": true,
+    "diagnosticMarkers": [
+      "readFreezeFrame",
+      "readIdentification",
+      "parseCalibrationIds",
+      "VehicleRadio",
+      "detectWifiProfile",
+      "automaticBleProfile",
+      "adapterDisplayName",
+      "vehiclesensex:last-transport:v1",
+      "vehiclesensex-live-session",
+      "Rozszerzony skan diagnostyczny",
+      "vehiclesensex:user-signals:v1",
+      "VehicleSenseXDiagnostic",
+      "VehicleSenseXService"
+    ]
+  },
+  "privacyManifestCount": 17,
+  "trackingDomains": [],
+  "widgets": {
+    "extension": "PlugIns/ExpoWidgetsTarget.appex",
+    "bundleIdentifier": "com.vehiclesensex.app.widgets",
+    "kinds": [
+      "VehicleSenseXDiagnostic",
+      "VehicleSenseXService"
+    ],
+    "appGroups": {
+      "app": [],
+      "widget": []
+    },
+    "layoutRegistries": [
+      "ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json",
+      "PlugIns/ExpoWidgetsTarget.appex/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json"
+    ],
+    "extensionSignatureVerified": true,
+    "appGroupConfigured": "group.com.vehiclesensex.app",
+    "signedAppGroupEntitlementsPresent": false,
+    "appGroupRuntimeVerified": false,
+    "limitation": "Simulator ad-hoc signatures have no App Group entitlement; signed physical-device validation requires Apple Developer credentials."
+  },
+  "sourceArchive": {
+    "source": "59b916fa3ceb78ffc9f246436796c92d357169ee",
+    "files": 213,
+    "allFilesMatchGit": true,
+    "version": "0.7.0",
+    "build": 10
+  }
+}

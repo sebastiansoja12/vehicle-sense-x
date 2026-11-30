@@ -12,12 +12,12 @@ Bez zmiany identyfikatora aplikacji ani klucza podpisu Androida. Zachować pozos
 
 ## Task 1
 
-- [ ] Wersja 0.7.0, Android 10 i iOS 10; kontrola trzech plików wersji, dokumentacji i zakresu commita. Commit i push main; czysty snapshot i kontrola archiwum EAS.
+- [x] Wersja 0.7.0, Android 10 i iOS 10; kontrola trzech plików wersji, dokumentacji i zakresu commita. Commit i push main; czysty snapshot i kontrola archiwum EAS.
 
 ## Task 2
 
-- [ ] APK preview, AAB production i iOS native-check simulator; istniejący klucz Androida i zamrożone dane podpisu. Śledzić zadania do zakończenia, bez publikacji w sklepach.
+- [x] APK preview, AAB production i iOS native-check simulator; istniejący klucz Androida i zamrożone dane podpisu. Śledzić zadania do zakończenia, bez publikacji w sklepach.
 
 ## Task 3
 
-- [ ] Pobrać artefakty, sprawdzić wersje, identyfikatory, podpis Androida, biblioteki natywne, odbiorniki widgetów i rozszerzenie WidgetKit z App Group. Zapisać sumy SHA-256, wyniki i ograniczenia w PL/EN/DE; commit i push main.
+- [x] Pobrać artefakty, sprawdzić wersje, identyfikatory, podpis Androida, biblioteki natywne, odbiorniki widgetów i rozszerzenie WidgetKit z App Group. Zapisać sumy SHA-256, wyniki i ograniczenia w PL/EN/DE; commit i push main.
