@@ -27,7 +27,7 @@ test('cost history pages 30 records, exports the full selection and resets pagin
  const h=harness(data),rows=()=>h.render().filter(n=>n.props.accessibilityLabel?.startsWith('Szczegóły kosztu '));
  assert.equal(rows().length,30);await h.button('Eksportuj koszty CSV').onPress();assert.equal(h.files[0][1].split('\r\n').length,66);
  h.button('Pokaż kolejne koszty').onPress();assert.equal(rows().length,60);
- h.button('Kategoria: Serwis').onPress();assert.equal(rows().length,0);assert.equal(h.button('Kategoria: Serwis').accessibilityState.selected,true);
+ assert.equal(h.button('Kategoria: Serwis')['aria-pressed'],false);h.button('Kategoria: Serwis').onPress();assert.equal(rows().length,0);assert.equal(h.button('Kategoria: Serwis').accessibilityState.selected,true);assert.equal(h.button('Kategoria: Serwis')['aria-pressed'],true);
  h.button('Wszystkie kategorie').onPress();assert.equal(rows().length,30);
 });
 

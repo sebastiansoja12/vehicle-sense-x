@@ -9,7 +9,7 @@ import {RecordActions} from './RecordActions';
 import {Button,Empty,Section,Stat,number,money,displayDate} from './ui';
 import {useTheme} from './theme';
 
-export function OwnershipLedger({data,vehicleId,month,today,busy,onAddExpense}:{data:AppData;vehicleId:string;month:string;today:string;busy:boolean;onAddExpense:()=>void}){const {styles:s,colors}=useTheme();
+export function OwnershipLedger({data,vehicleId,month,today,busy,onAddExpense}:{data:AppData;vehicleId:string;month:string;today:string;busy:boolean;onAddExpense:()=>void}){const {styles:s}=useTheme();
  const scope=vehicleId+':'+month;
  const [selection,setSelection]=useState({scope,category:'all' as CostFilter,limit:30,expanded:null as string|null});
  const {category,limit,expanded}=selection.scope===scope?selection:{category:'all' as CostFilter,limit:30,expanded:null};
@@ -28,10 +28,10 @@ export function OwnershipLedger({data,vehicleId,month,today,busy,onAddExpense}:{
  }
  const filter=(value:CostFilter,label:string)=>{
   const c=ledger?.categories.find(c=>c.category===value);
-  return <Pressable key={value} accessibilityRole="button" accessibilityLabel={value==='all'?'Wszystkie kategorie':`Kategoria: ${label}`} accessibilityState={{selected:category===value,disabled}} disabled={disabled} onPress={()=>select(value)} style={[s.button,s.secondary,{paddingHorizontal:12},category===value&&{borderColor:colors.ink,backgroundColor:colors.soft},disabled&&s.disabled]}><Text style={s.secondaryText}>{label}{c&&c.count>0?' · '+money(c.totalCents):''}</Text></Pressable>;
+  return <Pressable key={value} accessibilityRole="button" accessibilityLabel={value==='all'?'Wszystkie kategorie':`Kategoria: ${label}`} aria-pressed={category===value} accessibilityState={{selected:category===value,disabled}} disabled={disabled} onPress={()=>select(value)} style={[s.button,s.choiceButton,{flexBasis:160,paddingHorizontal:12},category!==value&&s.secondary,disabled&&s.disabled]}><Text style={[s.buttonText,category!==value&&s.secondaryText]}>{label}{c&&c.count>0?' · '+money(c.totalCents):''}</Text></Pressable>;
  };
  return <Section title="Historia kosztów" action={<Button label="Dodaj wydatek" secondary disabled={disabled} onPress={onAddExpense}/>}>
-  <View style={[s.row,{flexWrap:'wrap',marginTop:16}]}>{filter('all','Wszystkie kategorie')}{costCategories.map(c=>filter(c,costCategoryLabels[c]))}</View>
+  <View style={[s.row,{flexWrap:'wrap',alignItems:'stretch',marginTop:16}]}>{filter('all','Wszystkie kategorie')}{costCategories.map(c=>filter(c,costCategoryLabels[c]))}</View>
   {ledger&&<>
    <View style={[s.stats,{marginTop:16}]}><Stat label="Suma wyboru" value={ledger.rows.length?money(ledger.totalCents):'—'}/><Stat label="Wpisy w wyborze" value={number(ledger.rows.length)}/></View>
    <Text style={s.fine}>Miesiąc: {month} · {ledger.rows.length} z {ledger.entriesInMonth} wpisów. Kwoty kategorii obejmują cały miesiąc; suma i eksport uwzględniają wybrany filtr.</Text>

@@ -25,7 +25,7 @@ test('journal filters by source and name, exposes selection state, and resets pa
  const h=harness([...Array.from({length:35},(_,i)=>trip(String(i))),trip('gps',{source:'gps',points:[],manualDistanceM:null,manualDurationS:null})]);
  assert.equal(h.render().filter(n=>n.props.accessibilityLabel?.startsWith('Szczegóły trasy ')).length,30);
  h.button('Pokaż kolejne przejazdy').onPress();assert.equal(h.render().filter(n=>n.props.accessibilityLabel?.startsWith('Szczegóły trasy ')).length,36);
- h.button('Tylko GPS').onPress();assert.equal(h.button('Tylko GPS').accessibilityState.selected,true);
+ assert.equal(h.button('Tylko GPS')['aria-pressed'],false);h.button('Tylko GPS').onPress();assert.equal(h.button('Tylko GPS').accessibilityState.selected,true);assert.equal(h.button('Tylko GPS')['aria-pressed'],true);
  assert.equal(h.render().filter(n=>n.props.accessibilityLabel?.startsWith('Szczegóły trasy ')).length,1);
  h.button('Wszystkie źródła').onPress();assert.equal(h.render().filter(n=>n.props.accessibilityLabel?.startsWith('Szczegóły trasy ')).length,30);
  h.render().find(n=>n.type==='TextInput').props.onChangeText('Trasa 34');
